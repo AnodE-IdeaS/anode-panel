@@ -35,7 +35,7 @@
 
 | پروژه | سازنده | نقش در F-UI | مجوز |
 |---|---|---|---|
-| [S-UI](https://github.com/alireza0/s-ui) و [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | کل پنل: بک‌اند، دیتابیس، سابسکریپشن‌ها و رابط کاربری. F-UI همان نسخه‌ی 1.6.10 از S-UI است به‌اضافه‌ی قابلیت‌های جدید. | GPL-3.0 |
+| [S-UI](https://github.com/alireza0/s-ui) و [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | کل پنل: بک‌اند، دیتابیس، سابسکریپشن‌ها و رابط کاربری. F-UI همان نسخه‌ی 1.7.1 از S-UI است به‌اضافه‌ی قابلیت‌های جدید. | GPL-3.0 |
 | [sing-box](https://github.com/SagerNet/sing-box) | SagerNet | هسته‌ی پروکسی داخل پنل | GPL-3.0 |
 | [hiddify-sing-box](https://github.com/hiddify/hiddify-sing-box)، [اپ Hiddify](https://github.com/hiddify/hiddify-app) و [ray2sing](https://github.com/hiddify/ray2sing) | Hiddify | پیاده‌سازی Sudoku و ورودی TrustTunnel (همان کدی که خود اپ Hiddify اجرا می‌کند) و قالب لینک‌هایی که F-UI می‌سازد | GPL-3.0 |
 | [mieru](https://github.com/enfein/mieru) | enfein | سرور mieru | GPL-3.0 |

@@ -29,7 +29,7 @@ F-UI exists because of other people's work. Thank you to:
 
 | Project | Author | What F-UI uses | Licence |
 |---|---|---|---|
-| [S-UI](https://github.com/alireza0/s-ui) and [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | The whole panel: backend, database, subscriptions, interface. F-UI is S-UI 1.6.10 with additions. | GPL-3.0 |
+| [S-UI](https://github.com/alireza0/s-ui) and [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | The whole panel: backend, database, subscriptions, interface. F-UI is S-UI 1.7.1 with additions. | GPL-3.0 |
 | [sing-box](https://github.com/SagerNet/sing-box) | SagerNet | The proxy core inside the panel | GPL-3.0 |
 | [hiddify-sing-box](https://github.com/hiddify/hiddify-sing-box), [Hiddify app](https://github.com/hiddify/hiddify-app), [ray2sing](https://github.com/hiddify/ray2sing) | Hiddify | The Sudoku implementation and the TrustTunnel inbound (the same code the Hiddify app runs), and the link formats F-UI writes | GPL-3.0 |
 | [mieru](https://github.com/enfein/mieru) | enfein | The mieru server | GPL-3.0 |

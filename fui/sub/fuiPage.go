@@ -62,7 +62,9 @@ func (s *SubHandler) fuiBaseURL(c *gin.Context, subId string) string {
 // address, which Happ and Hiddify show as the profile's website, and for
 // plain links a Happ routing profile when the link asks for one.
 func (s *SubHandler) fuiHeaders(c *gin.Context, subId string, format string) {
-	c.Writer.Header().Set("Profile-Web-Page-Url", s.fuiBaseURL(c, subId))
+	if c.Writer.Header().Get("Profile-Web-Page-Url") == "" {
+		c.Writer.Header().Set("Profile-Web-Page-Url", s.fuiBaseURL(c, subId))
+	}
 	// Without ?format the same link is the page for a browser.
 	if _, isFormat := c.GetQuery("format"); !isFormat {
 		c.Writer.Header().Add("Vary", "Accept")

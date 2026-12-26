@@ -162,8 +162,8 @@ install_fui() {
     echo "  Its database is copied, so the panel address, login, inbounds, clients and"
     echo "  subscription links stay the same. S-UI is stopped and disabled, not deleted:"
     echo "  ${c_b}bash f-ui-install.sh --rollback${c_0} brings it back."
-    if [[ -n "$suiver" ]] && newer_than "$suiver" "1.6.10" && [[ $FORCE == 0 ]]; then
-      die "S-UI $suiver is newer than F-UI's base (1.6.10); its database may not match. Re-run with --force to go ahead anyway."
+    if [[ -n "$suiver" ]] && newer_than "$suiver" "1.7.1" && [[ $FORCE == 0 ]]; then
+      die "S-UI $suiver is newer than F-UI's base (1.7.1); its database may not match. Re-run with --force to go ahead anyway."
     fi
     ask "Take over S-UI now?" || die "stopped"
   fi
@@ -186,6 +186,7 @@ install_fui() {
   fi
   install -m 755 "$tmp/f-ui/sui" "$DIR/sui"
   install -m 755 "$tmp/f-ui/f-ui.sh" /usr/bin/f-ui
+  install -m 644 "$tmp/f-ui/f-ui.service" "$DIR/f-ui.service"
   install -m 644 "$tmp/f-ui/f-ui.service" "/etc/systemd/system/$UNIT"
   systemctl daemon-reload
   systemctl enable "$UNIT" >/dev/null 2>&1

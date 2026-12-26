@@ -1,10 +1,10 @@
 --- a/core/register.go
 +++ b/core/register.go
-@@ -9,2 +9,3 @@ import (
+@@ -10,2 +10,3 @@ import (
  	fuiMTProto "github.com/alireza0/s-ui/core/protocol/mtproto"
 +	fuiTrustTunnel "github.com/alireza0/s-ui/core/protocol/trusttunnel"
- 	suiShadowsocks "github.com/alireza0/s-ui/core/protocol/shadowsocks"
-@@ -96,2 +97,3 @@ func InboundRegistry() *inbound.Registry {
+ 	suiMixed "github.com/alireza0/s-ui/core/protocol/mixed"
+@@ -94,2 +95,3 @@ func InboundRegistry() *inbound.Registry {
  	fuiMTProto.RegisterInbound(registry)
 +	fuiTrustTunnel.RegisterInbound(registry)
  
@@ -70,16 +70,16 @@
    MTProto: 'mtproto',
 +  TrustTunnel: 'trusttunnel',
  }
-@@ -226,2 +227,4 @@ export interface Mieru extends InboundBasics {
+@@ -227,2 +228,4 @@ export interface Mieru extends InboundBasics {
    users?: MieruUser[]
 +  // mieru's own trafficPattern object (docs/traffic-pattern.md)
 +  trafficPattern?: Record<string, unknown>
  }
-@@ -235,2 +238,3 @@ export interface Sudoku extends InboundBasics {
+@@ -236,2 +239,3 @@ export interface Sudoku extends InboundBasics {
    custom_table?: string
 +  custom_tables?: string[]
    disable_http_mask?: boolean
-@@ -265,2 +269,9 @@ export interface MTProto extends InboundBasics {
+@@ -266,2 +270,9 @@ export interface MTProto extends InboundBasics {
  }
 +export interface TrustTunnel extends InboundBasics {
 +  network?: 'tcp' | 'udp'
@@ -89,24 +89,24 @@
 +  client_anti_dpi?: boolean
 +}
  export type Redirect = InboundBasics
-@@ -296,2 +307,3 @@ type InterfaceMap = {
+@@ -298,2 +309,3 @@ type InterfaceMap = {
    mtproto: MTProto
 +  trusttunnel: TrustTunnel
  }
-@@ -328,2 +340,3 @@ const defaultValues: Record<InType, Inbound> = {
+@@ -330,2 +342,3 @@ const defaultValues: Record<InType, Inbound> = {
    mtproto: <MTProto>{ type: InTypes.MTProto, domain: '' },
 +  trusttunnel: <TrustTunnel>{ type: InTypes.TrustTunnel, tls_id: 0 },
  }
 --- a/service/inbounds.go
 +++ b/service/inbounds.go
-@@ -265,3 +265,3 @@ func (s *InboundService) hasUser(inboundType string) bool {
+@@ -353,3 +353,3 @@ func (s *InboundService) hasUser(inboundType string) bool {
  	switch inboundType {
 -	case "mixed", "socks", "http", "shadowsocks", "vmess", "trojan", "naive", "hysteria", "shadowtls", "tuic", "hysteria2", "vless", "anytls", "snell", "mieru", "mtproto":
 +	case "mixed", "socks", "http", "shadowsocks", "vmess", "trojan", "naive", "hysteria", "shadowtls", "tuic", "hysteria2", "vless", "anytls", "snell", "mieru", "mtproto", "trusttunnel":
  		return true
 --- a/sub/clashService.go
 +++ b/sub/clashService.go
-@@ -127,3 +127,3 @@ func (s *ClashService) ConvertToClashMeta(outbounds *[]map[string]interface{}, b
+@@ -193,3 +193,3 @@ func (s *ClashService) ConvertToClashMeta(outbounds *[]map[string]interface{}, b
  		switch t {
 -		case "mieru", "sudoku", "masterdns", "soar", "cottendns", "mtproto":
 +		case "mieru", "sudoku", "masterdns", "soar", "cottendns", "mtproto", "trusttunnel":

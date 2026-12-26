@@ -26,7 +26,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
           cache: false
 
       - uses: actions/setup-node@v4
@@ -75,5 +75,5 @@ jobs:
             gh release upload "$V" $FILES --clobber --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$V" $FILES --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "F-UI $V" \
-              --notes "F-UI $V: S-UI 1.6.10 with mieru, Sudoku, TrustTunnel, CottenDNS, Soar and a Telegram proxy. Install: bash f-ui-install.sh"
+              --notes "F-UI $V: S-UI 1.7.1 with mieru, Sudoku, TrustTunnel, CottenDNS, Soar and a Telegram proxy. Install: bash f-ui-install.sh"
           fi

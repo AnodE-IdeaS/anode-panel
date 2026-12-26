@@ -98,7 +98,7 @@ cp "$WORK/inter/package/LICENSE" frontend/src/assets/Inter-LICENSE.txt
 
 # --- names: S-UI -> F-UI
 printf 'f-ui' > config/name
-printf '1.6.10.4' > config/version
+printf '1.7.1.0' > config/version
 sed -i 's#C:\\\\Program Files\\\\s-ui\\\\db#C:\\\\Program Files\\\\f-ui\\\\db#; s#/usr/local/s-ui/db#/usr/local/f-ui/db#' config/config.go
 sed -i "s#https://api.github.com/repos/alireza0/s-ui/releases/latest#https://api.github.com/repos/$FUI_REPO/releases/latest#" service/update.go
 sed -i "s#https://github.com/alireza0/s-ui/releases/download/#https://github.com/$FUI_REPO/releases/download/#" service/upgrade.go

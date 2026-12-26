@@ -126,7 +126,7 @@ const setStatus = (s: IranStatus) => {
 const load = async () => {
   loading.value = true
   const msg = await HttpUtils.get<IranStatus>('api/fuiIran')
-  if (msg.success && msg.obj) setStatus(msg.obj)
+  if (msg?.success && msg.obj) setStatus(msg.obj)
   loading.value = false
 }
 
@@ -135,7 +135,7 @@ const save = async () => {
   const data = { fuiIranDomains: domains.value, fuiIranIps: ips.value }
   const msg = await HttpUtils.post('api/save', { object: 'settings', action: 'set', data: JSON.stringify(data) })
   saving.value = false
-  if (msg.success) {
+  if (msg?.success) {
     push.success({ title: i18n.global.t('success'), duration: 4000, message: i18n.global.t('fui.iran.saved') })
     // The lists are fetched in the background on first use.
     setTimeout(load, 4000)
@@ -147,7 +147,7 @@ const update = async () => {
   updating.value = true
   const msg = await HttpUtils.post<IranStatus>('api/fuiIranUpdate', {})
   updating.value = false
-  if (msg.success && msg.obj) setStatus(msg.obj)
+  if (msg?.success && msg.obj) setStatus(msg.obj)
 }
 
 const sizeOf = (n: number) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'

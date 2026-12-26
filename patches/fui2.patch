@@ -1,22 +1,22 @@
 --- a/api/apiHandler.go
 +++ b/api/apiHandler.go
-@@ -70,2 +70,4 @@
+@@ -76,2 +76,4 @@
  		a.ApiService.GetCertPing(c)
 +	case "fuiIranUpdate":
 +		a.ApiService.FuiIranUpdate(c)
  	default:
-@@ -117,2 +119,4 @@
+@@ -132,2 +134,4 @@
  		a.ApiService.GetCheckOutbound(c)
 +	case "fuiIran":
 +		a.ApiService.FuiIranStatus(c)
  	default:
 --- a/core/register.go
 +++ b/core/register.go
-@@ -8,2 +8,3 @@
+@@ -9,2 +9,3 @@
  	fuiMieru "github.com/alireza0/s-ui/core/protocol/mieru"
 +	fuiMTProto "github.com/alireza0/s-ui/core/protocol/mtproto"
- 	suiShadowsocks "github.com/alireza0/s-ui/core/protocol/shadowsocks"
-@@ -94,2 +95,3 @@
+ 	suiMixed "github.com/alireza0/s-ui/core/protocol/mixed"
+@@ -93,2 +94,3 @@
  	fuiDnsTunnel.RegisterSoar(registry)
 +	fuiMTProto.RegisterInbound(registry)
  
@@ -29,7 +29,7 @@
  	)
 --- a/cronjob/cronJob.go
 +++ b/cronjob/cronJob.go
-@@ -56,2 +56,5 @@
+@@ -59,2 +59,5 @@
  	addJob("@every 10m", NewWALCheckpointJob(), "WAL checkpoint")
 +	// F-UI: Iran rule-sets, refreshed daily; also checked once at start
 +	addJob("@every 1h", NewFuiIranJob(), "Iran rules update")
@@ -37,7 +37,7 @@
  
 --- a/database/model/model.go
 +++ b/database/model/model.go
-@@ -55,2 +55,6 @@
+@@ -66,2 +66,6 @@
  	TotalDown  int64 `json:"totalDown" form:"totalDown" gorm:"default:0;not null"`
 +
 +	// F-UI: this client's own Iran routing ("" follows the server's setting;
@@ -146,7 +146,7 @@
    Soar: 'soar',
 +  MTProto: 'mtproto',
  }
-@@ -255,2 +256,11 @@
+@@ -256,2 +257,11 @@
  }
 +export interface MTProto extends InboundBasics {
 +  domain: string
@@ -158,22 +158,22 @@
 +  tolerate_time_skew?: number
 +}
  export type Redirect = InboundBasics
-@@ -285,2 +295,3 @@
+@@ -287,2 +297,3 @@
    soar: Soar
 +  mtproto: MTProto
  }
-@@ -316,2 +327,3 @@
+@@ -318,2 +329,3 @@
    soar: <Soar>{ type: InTypes.Soar, domain: '', private_key: '', listen_port: 53, resolvers: 'auto', country: 'ir' },
 +  mtproto: <MTProto>{ type: InTypes.MTProto, domain: '' },
  }
 --- a/frontend/src/views/Rules.vue
 +++ b/frontend/src/views/Rules.vue
-@@ -47,2 +47,3 @@
+@@ -51,2 +51,3 @@
    />
 +  <FuiIranRules class="mb-4" />
    <v-row>
-@@ -458,2 +459,3 @@
- import RuleImport from '@/layouts/modals/RuleImport.vue'
+@@ -379,2 +380,3 @@
+ import RuleTable from '@/components/RuleTable.vue'
 +import FuiIranRules from '@/components/FuiIranRules.vue'
  import { Config } from '@/types/config'
 --- a/go.mod
@@ -185,53 +185,55 @@
  	github.com/anytls/sing-anytls v0.0.13
 --- a/service/config.go
 +++ b/service/config.go
-@@ -103,2 +103,7 @@
+@@ -117,2 +117,7 @@
  	}
 +	// F-UI: Iran routing rules. A problem here leaves them out rather than
 +	// keeping the core down.
-+	if err = fuiApplyIranRules(&singboxConfig, database.GetDB()); err != nil {
++	if err = fuiApplyIranRules(&singboxConfig, db); err != nil {
 +		logger.Warning("Iran rules left out: ", err)
 +	}
  	rawConfig, err := json.MarshalIndent(singboxConfig, "", "  ")
-@@ -381,2 +386,5 @@
- 	var restartWith json.RawMessage
+@@ -426,2 +431,5 @@
+ 	restart := false
 +	// F-UI: set when a save changes the core's Iran rules.
 +	var fuiIranBefore string
 +	var fuiIranChanged bool
- 
-@@ -399,2 +407,6 @@
+ 	// Ids of the inbounds that were given new users inside the transaction.
+@@ -504,2 +512,8 @@
  		}
-+		if fuiIranChanged && restartWith == nil {
-+			go s.fuiIranRestart()
++		if fuiIranChanged && !restart {
++			detached.Go(func() {
++				s.fuiIranRestart()
++			})
 +			return
 +		}
- 		if restartWith != nil {
-@@ -418,2 +430,5 @@
+ 		if restart || reload && corePtr.IsRunning() {
+@@ -527,2 +541,5 @@
  
 +	if obj == "clients" || obj == "settings" {
 +		fuiIranBefore = fuiIranSignature(tx)
 +	}
  	switch obj {
-@@ -471,2 +486,3 @@
+@@ -595,2 +612,3 @@
  	}
 +	fuiIranChanged = fuiIranBefore != "" && fuiIranSignature(tx) != fuiIranBefore
  
 --- a/service/inbounds.go
 +++ b/service/inbounds.go
-@@ -265,3 +265,3 @@
+@@ -353,3 +353,3 @@
  	switch inboundType {
 -	case "mixed", "socks", "http", "shadowsocks", "vmess", "trojan", "naive", "hysteria", "shadowtls", "tuic", "hysteria2", "vless", "anytls", "snell", "mieru":
 +	case "mixed", "socks", "http", "shadowsocks", "vmess", "trojan", "naive", "hysteria", "shadowtls", "tuic", "hysteria2", "vless", "anytls", "snell", "mieru", "mtproto":
  		return true
 --- a/service/setting.go
 +++ b/service/setting.go
-@@ -108,2 +108,5 @@
+@@ -105,2 +105,5 @@
  	"version":            config.GetVersion(),
 +	// F-UI: Iran routing in the core (none, direct or block)
 +	"fuiIranDomains": "none",
 +	"fuiIranIps":     "none",
  }
-@@ -570,2 +573,5 @@
+@@ -614,2 +617,5 @@
  		obj = normalizeSettingValue(obj)
 +		if err = fuiIranCheckSetting(key, obj); err != nil {
 +			return err
@@ -239,14 +241,14 @@
  
 --- a/sub/clashService.go
 +++ b/sub/clashService.go
-@@ -127,3 +127,3 @@
+@@ -193,3 +193,3 @@
  		switch t {
 -		case "mieru", "sudoku", "masterdns", "soar", "cottendns":
 +		case "mieru", "sudoku", "masterdns", "soar", "cottendns", "mtproto":
  			continue
 --- a/sub/linkService.go
 +++ b/sub/linkService.go
-@@ -28,2 +28,6 @@
+@@ -57,2 +57,6 @@
  	for _, link := range links {
 +		// F-UI: a Telegram proxy link is for Telegram, not for proxy apps.
 +		if util.IsTelegramProxyLink(link.Uri) {
@@ -255,21 +257,21 @@
  		switch link.Type {
 --- a/sub/subHandler.go
 +++ b/sub/subHandler.go
-@@ -35,2 +35,6 @@
+@@ -36,2 +36,6 @@
  	format, isFormat := c.GetQuery("format")
 +	// F-UI: a browser opening the link gets the client's page.
 +	if s.fuiServePage(c, subId, format, isFormat) {
 +		return
 +	}
  	if !isFormat {
-@@ -49,2 +53,6 @@
+@@ -50,2 +54,6 @@
  	}
 +	if err == nil {
 +		// F-UI: the Iran rules a ?iran= link asks for
 +		result, err = fuiApplyVariant(c, format, result)
 +	}
  	if err != nil || result == nil {
-@@ -56,2 +64,3 @@
+@@ -57,2 +65,3 @@
  	s.addHeaders(c, headers)
 +	s.fuiHeaders(c, subId, format)
  

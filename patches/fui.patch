@@ -16,19 +16,19 @@
  	err := database.InitDB(config.GetDBPath())
 --- a/build-tags.sh
 +++ b/build-tags.sh
-@@ -31,2 +31,4 @@
+@@ -35,2 +35,4 @@
          docker)      echo "${BASE_TAGS},${NAIVE_TAGS},with_purego" ;;
 +        # F-UI release: static, pure-Go DNS and user lookups, no naive outbound
 +        fui)         echo "${BASE_TAGS},${LINKNAME_TAGS},netgo,osusergo" ;;
          *)
-@@ -41,3 +43,3 @@
+@@ -45,3 +47,3 @@
      case "$1" in
 -        test|dev|release|windows) echo "-w -s -checklinkname=0" ;;
 +        test|dev|release|windows|fui) echo "-w -s -checklinkname=0" ;;
          docker)                   echo "-w -s" ;;
 --- a/cmd/migration/main.go
 +++ b/cmd/migration/main.go
-@@ -54,3 +54,6 @@
+@@ -53,3 +53,6 @@
  		fmt.Println("Database is up to date, no need to migrate")
 -		return nil
 +		// F-UI's own additions, which an S-UI database of this version lacks.
@@ -36,24 +36,28 @@
 +		committed = true
 +		return fuiMigrate()
  	}
-@@ -123,3 +126,3 @@
+@@ -139,3 +142,3 @@
  	fmt.Println("Migration done!")
 -	return nil
 +	return fuiMigrate()
  }
 --- a/core/register.go
 +++ b/core/register.go
-@@ -4,6 +4,9 @@
+@@ -4,10 +4,13 @@
  	suiAnytls "github.com/alireza0/s-ui/core/protocol/anytls"
 +	fuiDnsTunnel "github.com/alireza0/s-ui/core/protocol/dnstunnel"
+ 	suiHttp "github.com/alireza0/s-ui/core/protocol/http"
  	suiHysteria "github.com/alireza0/s-ui/core/protocol/hysteria"
  	suiHysteria2 "github.com/alireza0/s-ui/core/protocol/hysteria2"
 +	fuiMieru "github.com/alireza0/s-ui/core/protocol/mieru"
+ 	suiMixed "github.com/alireza0/s-ui/core/protocol/mixed"
+ 	suiNaive "github.com/alireza0/s-ui/core/protocol/naive"
  	suiShadowsocks "github.com/alireza0/s-ui/core/protocol/shadowsocks"
  	suiSnell "github.com/alireza0/s-ui/core/protocol/snell"
+ 	suiSocks "github.com/alireza0/s-ui/core/protocol/socks"
 +	fuiSudoku "github.com/alireza0/s-ui/core/protocol/sudoku"
  	suiTrojan "github.com/alireza0/s-ui/core/protocol/trojan"
-@@ -86,2 +89,8 @@
+@@ -85,2 +88,8 @@
  
 +	// F-UI
 +	fuiMieru.RegisterInbound(registry)
@@ -252,8 +256,8 @@
 +        this.inbound.listen_port = RandomUtil.randomIntRange(10000, 60000)
 +      }
        const noListen = this.NoListen.includes(this.inbound.type)
-@@ -401,2 +431,7 @@
-         : { id: this.inbound.id, tag: tag, listen: this.inbound.listen?? "::", listen_port: this.inbound.listen_port }
+@@ -403,2 +433,7 @@
+       if (this.inbound.enable !== undefined) Object.assign(prevConfig, { enable: this.inbound.enable })
 +      // DNS tunnels answer on port 53 for the zone delegated to this server.
 +      if (this.DnsTunnels.includes(this.inbound.type)) {
 +        if (this.$props.id == 0) prevConfig.tag = this.inbound.type + "-53"
@@ -279,12 +283,12 @@
    randomShadowsocksPassword(n: number): string {
 --- a/frontend/src/store/modules/data.ts
 +++ b/frontend/src/store/modules/data.ts
-@@ -72,2 +72,4 @@
+@@ -89,2 +89,4 @@
      update: <UpdateInfo | null>null,
 +    // F-UI: the running version, shown in the sidebar
 +    version: '',
      updateVisible: false,
-@@ -104,2 +106,3 @@
+@@ -124,2 +126,3 @@
        const msg = await HttpUtils.get<UpdateInfo>('api/checkUpdate')
 +      if (msg.success && msg.obj?.current) this.version = msg.obj.current
        if (msg.success && msg.obj?.hasUpdate) this.update = msg.obj
@@ -313,7 +317,7 @@
 +  CottenDNS: 'cottendns',
 +  Soar: 'soar',
  }
-@@ -210,2 +215,42 @@
+@@ -211,2 +216,42 @@
  }
 +// F-UI protocols
 +export interface MieruUser {
@@ -356,21 +360,21 @@
 +  country?: string
 +}
  export type Redirect = InboundBasics
-@@ -236,2 +281,6 @@
+@@ -238,2 +283,6 @@
    cloudflared: Cloudflared
 +  mieru: Mieru
 +  sudoku: Sudoku
 +  cottendns: CottenDNS
 +  soar: Soar
  }
-@@ -263,2 +312,6 @@
+@@ -265,2 +314,6 @@
    cloudflared: <Cloudflared>{ type: InTypes.Cloudflared, token: '', protocol: 'auto' },
 +  mieru: <Mieru>{ type: InTypes.Mieru, protocol: 'TCP' },
 +  sudoku: <Sudoku>{ type: InTypes.Sudoku, key: '', aead_method: 'chacha20-poly1305', table_type: 'prefer_ascii' },
 +  cottendns: <CottenDNS>{ type: InTypes.CottenDNS, domains: <string[]>[], key: '', listen_port: 53, resolvers: 'auto' },
 +  soar: <Soar>{ type: InTypes.Soar, domain: '', private_key: '', listen_port: 53, resolvers: 'auto', country: 'ir' },
  }
-@@ -269,4 +322,14 @@
+@@ -271,4 +324,14 @@
  // inbound that cannot start.
 -function generateSecrets(inbound: { type: InType, psk?: string, version?: number, password?: string }) {
 +function generateSecrets(inbound: { type: InType, psk?: string, version?: number, password?: string, key?: string, private_key?: string }) {
@@ -426,24 +430,24 @@
 +	github.com/getlantern/soar v0.2.4
 +	github.com/gobwas/ws v1.4.0
  	github.com/anytls/sing-anytls v0.0.13
-@@ -226 +230,4 @@
+@@ -219 +223,4 @@
  )
 +
 +// F-UI: CottenDNS's module path is not fetchable, so it is vendored.
 +replace cottendns-go => ./third_party/cottendns
 --- a/service/inbounds.go
 +++ b/service/inbounds.go
-@@ -79,3 +79,3 @@
+@@ -117,3 +117,3 @@
  		}
 -		if s.hasUser(inbound.Type) &&
 +		if s.isAttachable(inbound.Type) &&
  			!(inbound.Type == "shadowtls" && shadowtls_version < 3) &&
-@@ -265,3 +265,3 @@
+@@ -353,3 +353,3 @@
  	switch inboundType {
 -	case "mixed", "socks", "http", "shadowsocks", "vmess", "trojan", "naive", "hysteria", "shadowtls", "tuic", "hysteria2", "vless", "anytls", "snell":
 +	case "mixed", "socks", "http", "shadowsocks", "vmess", "trojan", "naive", "hysteria", "shadowtls", "tuic", "hysteria2", "vless", "anytls", "snell", "mieru":
  		return true
-@@ -271,2 +271,14 @@
+@@ -359,2 +359,14 @@
  
 +// isAttachable reports whether clients can be put on an inbound. F-UI's
 +// Sudoku and DNS tunnels have one secret for everyone and no user list in the
@@ -457,34 +461,28 @@
 +	return s.hasUser(inboundType)
 +}
 +
- func (s *InboundService) fetchUsers(db *gorm.DB, inboundType string, condition string, args []any, inbound map[string]interface{}) ([]json.RawMessage, error) {
-@@ -287,4 +299,5 @@
- 		fmt.Sprintf(`SELECT json_extract(CAST(clients.config AS TEXT), "$.%s")
--		FROM clients WHERE enable = true AND %s`,
--			inboundType, condition), args...).Scan(&users).Error
-+		FROM clients WHERE enable = true AND %s
-+		AND json_extract(CAST(clients.config AS TEXT), "$.%s") IS NOT NULL`,
-+			inboundType, condition, inboundType), args...).Scan(&users).Error
- 	if err != nil {
-@@ -403,2 +416,7 @@
- 	for _, inbound := range inbounds {
+ // opensWithoutUsers reports whether the core still admits somebody once the
+@@ -714,4 +726,9 @@
+ 			closers = append(closers, func() { box.SessionTracker().CloseByInbound(tag) })
+ 			continue
+ 		}
 +		// F-UI: an inbound with no user list in the core has nothing to
 +		// update when its clients change, and must not be restarted for it.
 +		if !s.hasUser(inbound.Type) {
 +			continue
 +		}
- 		inboundConfig, err := inbound.MarshalJSON()
+ 		closeSessions, err := s.updateInboundUsers(tx, box, inbound)
 --- a/service/server.go
 +++ b/service/server.go
 @@ -3,2 +3,3 @@
  import (
 +	"crypto/ed25519"
  	"crypto/rand"
-@@ -22,2 +23,3 @@
+@@ -21,2 +22,3 @@
  	"github.com/alireza0/s-ui/logger"
 +	"github.com/alireza0/s-ui/util"
  
-@@ -250,2 +252,15 @@
+@@ -254,2 +256,15 @@
  		return s.generateOpenVPNStaticKey()
 +	// F-UI: a Soar key is a base64 Ed25519 seed; clients pin the public key.
 +	case "soar":
@@ -502,7 +500,7 @@
  	}
 --- a/sub/clashService.go
 +++ b/sub/clashService.go
-@@ -124,2 +124,8 @@
+@@ -190,2 +190,8 @@
  		}
 +		// F-UI: Clash has no DNS-tunnel outbounds, and its Sudoku and mieru
 +		// fields differ from sing-box's; those reach clients by link or JSON.
@@ -513,7 +511,7 @@
  		// Clash has no hysteria realm, and without it there is no address to
 --- a/sub/jsonService.go
 +++ b/sub/jsonService.go
-@@ -276,2 +276,7 @@
+@@ -305,2 +305,7 @@
  	}
 +	// F-UI: DNS tunnels have no server address, and a mieru client takes its
 +	// ports from portBindings only.
