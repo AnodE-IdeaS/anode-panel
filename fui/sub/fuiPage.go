@@ -9,6 +9,7 @@ package sub
 import (
 	"bytes"
 	_ "embed"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"html/template"
@@ -29,8 +30,18 @@ import (
 //go:embed fuiPage.html
 var fuiPageHTML string
 
+//go:embed fuiVazirmatn.woff2
+var fuiVazirmatnWoff2 []byte
+
+var fuiVazirmatnCSS = template.CSS(
+	`@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:100 900;src:url("data:font/woff2;base64,` +
+		base64.StdEncoding.EncodeToString(fuiVazirmatnWoff2) +
+		`") format("woff2-variations")}`,
+)
+
 var fuiPageTemplate = template.Must(template.New("page").Funcs(template.FuncMap{
-	"t": fuiT,
+	"t":         fuiT,
+	"vazirFont": func() template.CSS { return fuiVazirmatnCSS },
 }).Parse(fuiPageHTML))
 
 // fuiIsBrowser tells a person's browser from an app fetching the
@@ -124,7 +135,7 @@ func (s *SubHandler) fuiServePage(c *gin.Context, subId string, format string, i
 			h.Set("X-Robots-Tag", "noindex, nofollow")
 			h.Set("Referrer-Policy", "no-referrer")
 			h.Set("X-Content-Type-Options", "nosniff")
-			h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+			h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 			c.Data(http.StatusOK, "text/html; charset=utf-8", buf.Bytes())
 			return true
 		}

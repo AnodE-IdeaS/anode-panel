@@ -97,9 +97,22 @@ for f in inter-latin-wght-normal.woff2 inter-latin-ext-wght-normal.woff2; do
 done
 cp "$WORK/inter/package/LICENSE" frontend/src/assets/Inter-LICENSE.txt
 
+# --- Vazirmatn (SIL OFL 1.1): the panel's and client page's Persian variable
+# typeface (weights 100-900), bundled so Persian renders identically everywhere
+curl -fsSL --retry 3 -o "$WORK/vazirmatn.tgz" "$VAZIR_URL"
+echo "$VAZIR_SHA256  $WORK/vazirmatn.tgz" | sha256sum -c --quiet -
+mkdir -p "$WORK/vazirmatn"
+tar -xzf "$WORK/vazirmatn.tgz" -C "$WORK/vazirmatn"
+for f in vazirmatn-arabic-wght-normal.woff2 vazirmatn-extra-wght-normal.woff2 vazirmatn-latin-wght-normal.woff2 vazirmatn-latin-ext-wght-normal.woff2; do
+  cp "$WORK/vazirmatn/package/files/$f" "frontend/src/assets/$f"
+done
+cp "$WORK/vazirmatn/package/files/vazirmatn-arabic-wght-normal.woff2" sub/fuiVazirmatn.woff2
+cp "$WORK/vazirmatn/package/LICENSE" frontend/src/assets/Vazirmatn-LICENSE.txt
+rm -f frontend/src/assets/Vazirmatn-UI-NL-Regular.woff2
+
 # --- names: S-UI -> F-UI
 printf 'f-ui' > config/name
-printf '1.7.1.1' > config/version
+printf '1.7.1.2' > config/version
 sed -i 's#C:\\\\Program Files\\\\s-ui\\\\db#C:\\\\Program Files\\\\f-ui\\\\db#; s#/usr/local/s-ui/db#/usr/local/f-ui/db#' config/config.go
 sed -i "s#https://api.github.com/repos/alireza0/s-ui/releases/latest#https://api.github.com/repos/$FUI_REPO/releases/latest#" service/update.go
 sed -i "s#https://github.com/alireza0/s-ui/releases/download/#https://github.com/$FUI_REPO/releases/download/#" service/upgrade.go

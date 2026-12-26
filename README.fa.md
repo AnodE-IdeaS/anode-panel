@@ -47,6 +47,7 @@
 | [Iran-sing-box-rules](https://github.com/Chocolate4U/Iran-sing-box-rules)، [Iran-clash-rules](https://github.com/Chocolate4U/Iran-clash-rules) و [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) | Chocolate4U | فهرست دامنه‌ها و رنج‌های آی‌پی ایرانی که هر روز دانلود می‌شود (داخل F-UI نیست) | GPL-3.0 |
 | [go-qrcode](https://github.com/skip2/go-qrcode) | skip2 | کیوآر کدهای صفحه‌ی کاربر | MIT |
 | [Inter](https://github.com/rsms/inter) | Rasmus Andersson | قلم لاتین پنل، که همراه پنل نصب می‌شود تا پنل روی هر سیستمی یک‌جور دیده شود | SIL OFL 1.1 |
+| [Vazirmatn](https://fonts.google.com/specimen/Vazirmatn) | صابر راستی‌کردار | قلم متغیر فارسی پنل و صفحه‌ی کاربر (وزن‌های ۱۰۰ تا ۹۰۰)، همراه بسته برای نمایش یکسان فارسی روی همه‌ی سیستم‌ها | SIL OFL 1.1 |
 
 **اگر این پنل به کارتان آمد، لطفاً از سازنده‌ی اصلی S-UI حمایت کنید:**
 [donate.alireza0.dev](https://donate.alireza0.dev)
@@ -207,7 +208,7 @@ cd /root && bash f-ui-install.sh
 | ⁦`bash f-ui-install.sh --masterdns-behind`⁩ | بردن MasterDnsVPN از پورت ۵۳ به پورت ۵۳۰۰ روی خود سرور |
 | ⁦`bash f-ui-install.sh --rollback`⁩ | توقف F-UI، اجرای دوباره‌ی S-UI و برگرداندن MasterDnsVPN به پورت ۵۳ |
 | ⁦`bash f-ui-install.sh --uninstall`⁩ | حذف F-UI (به S-UI و دیتابیسش دست نمی‌زند) |
-| ⁦`bash f-ui-install.sh --version=v1.7.1.1`⁩ | نصب یک نسخه‌ی مشخص |
+| ⁦`bash f-ui-install.sh --version=v1.7.1.2`⁩ | نصب یک نسخه‌ی مشخص |
 
 ---
 
@@ -586,6 +587,10 @@ journalctl -u f-ui -n 100 --no-pager
 
 ## تاریخچه‌ی تغییرات
 
+### نسخه‌ی 1.7.1.2 (⁦2026-12-26⁩)
+
+- افزودن قلم متغیر **Vazirmatn** از Google Fonts (بسته‌ی ⁦`@fontsource-variable/vazirmatn`⁩ نسخه‌ی 6.0.0 با وزن‌های ۱۰۰ تا ۹۰۰، مجوز SIL OFL 1.1) هم در رابط کاربری پنل (به‌جای فایل ثابت تک‌وزن قبلی) و هم به‌صورت توکار در صفحه‌ی اختصاصی کاربر، تا نوشتار فارسی بدون هیچ درخواست بیرونی روی همه‌ی سیستم‌ها و مرورگرها یکسان نمایش داده شود.
+
 ### نسخه‌ی 1.7.1.1 (⁦2026-12-26⁩)
 
 به‌روزرسانی همه‌ی پروتکل‌های افزوده‌شده و منابع همراه F-UI به آخرین نسخه‌ی پروژه‌های اصلی (پروتکل CottenDNS ⁦`ac8e86e`⁩، پروکسی تلگرام ⁦`mtg v2.3.0`⁩ و ⁦`go-qrcode`⁩ از پیش در آخرین نسخه بودند):
@@ -667,7 +672,7 @@ journalctl -u f-ui -n 100 --no-pager
 
 | مسیر | چیست |
 |---|---|
-| ⁦`UPSTREAM`⁩ | نسخه‌های مشخص S-UI، فرانت‌اند آن، hiddify-sing-box، نسخه‌ی Hiddify از sing-trusttunnel و CottenDNS، و بسته‌ی قلم Inter |
+| ⁦`UPSTREAM`⁩ | نسخه‌های مشخص S-UI، فرانت‌اند آن، hiddify-sing-box، نسخه‌ی Hiddify از sing-trusttunnel و CottenDNS، و بسته‌های قلم Inter و Vazirmatn |
 | ⁦`fui/`⁩ | فایل‌هایی که F-UI اضافه یا جایگزین می‌کند، در همان جایی که در سورس قرار می‌گیرند |
 | ⁦`patches/*.patch`⁩ | تغییرات F-UI در فایل‌های پروژه‌ی اصلی، به ترتیب نام |
 | ⁦`i18n/`⁩ | متن‌های فارسی و انگلیسی رابط کاربری F-UI |

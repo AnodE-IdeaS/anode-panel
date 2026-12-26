@@ -40,7 +40,8 @@ F-UI exists because of other people's work. Thank you to:
 | [mtg](https://github.com/9seconds/mtg) | 9seconds | The Telegram proxy (MTProto with fake TLS) | MIT |
 | [Iran-sing-box-rules](https://github.com/Chocolate4U/Iran-sing-box-rules), [Iran-clash-rules](https://github.com/Chocolate4U/Iran-clash-rules), [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) | Chocolate4U | The lists of Iranian domains and IP ranges, downloaded daily (not included in F-UI) | GPL-3.0 |
 | [go-qrcode](https://github.com/skip2/go-qrcode) | skip2 | QR codes on the client's page | MIT |
-| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The panel's typeface, bundled so the panel looks the same on every system | SIL OFL 1.1 |
+| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The panel's Latin typeface, bundled so the panel looks the same on every system | SIL OFL 1.1 |
+| [Vazirmatn](https://fonts.google.com/specimen/Vazirmatn) | Saber Rastikerdar | The panel's and client page's Persian variable typeface (weights 100–900), bundled so Persian renders the same on every system | SIL OFL 1.1 |
 
 **If F-UI is useful to you, please support the original developer of S-UI:
 [donate.alireza0.dev](https://donate.alireza0.dev).** F-UI would not exist without S-UI.
@@ -171,7 +172,7 @@ The installer uses an archive placed next to it instead of downloading one.
 | `bash f-ui-install.sh --masterdns-behind` | Move MasterDnsVPN from port 53 to `127.0.0.1:5300` |
 | `bash f-ui-install.sh --rollback` | Stop F-UI, start S-UI again, put MasterDnsVPN back on port 53 |
 | `bash f-ui-install.sh --uninstall` | Remove F-UI (S-UI and its database are left alone) |
-| `bash f-ui-install.sh --version=v1.7.1.1` | Install a specific release |
+| `bash f-ui-install.sh --version=v1.7.1.2` | Install a specific release |
 
 ---
 
@@ -404,6 +405,10 @@ Logs: `journalctl -u f-ui -n 100 --no-pager`.
 
 ## Changelog
 
+### v1.7.1.2 (2026-12-26)
+
+- Bundled Google Fonts' **Vazirmatn Variable** typeface (`@fontsource-variable/vazirmatn` v6.0.0, weights `100–900`, SIL OFL 1.1) into both the panel frontend (replacing the static Regular-only file) and the embedded client subscription page so Persian text renders consistently across every OS and browser without external font requests.
+
 ### v1.7.1.1 (2026-12-26)
 
 Updated every F-UI protocol addition and bundled asset to its latest upstream version (CottenDNS `ac8e86e`, Telegram proxy `mtg v2.3.0`, and `go-qrcode` were already at latest):
@@ -483,7 +488,7 @@ pinned in [`UPSTREAM`](UPSTREAM):
 
 | Path | What |
 |---|---|
-| `UPSTREAM` | S-UI, S-UI frontend, hiddify-sing-box (Sudoku), Hiddify's sing-trusttunnel and CottenDNS commits, and the Inter font package |
+| `UPSTREAM` | S-UI, S-UI frontend, hiddify-sing-box (Sudoku), Hiddify's sing-trusttunnel and CottenDNS commits, and the Inter and Vazirmatn font packages |
 | `fui/` | Files F-UI adds or replaces, at their place in the tree |
 | `patches/*.patch` | F-UI's edits to upstream files, applied in name order |
 | `i18n/en.block`, `i18n/fa.block` | F-UI's interface strings in English and Persian |
