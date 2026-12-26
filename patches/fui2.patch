@@ -179,7 +179,7 @@
 --- a/go.mod
 +++ b/go.mod
 @@ -9,2 +9,4 @@
- 	github.com/gobwas/ws v1.4.0
+ 	github.com/gobwas/ws v1.6.1
 +	github.com/9seconds/mtg/v2 v2.3.0
 +	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
  	github.com/anytls/sing-anytls v0.0.13

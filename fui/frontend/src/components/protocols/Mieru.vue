@@ -178,6 +178,59 @@
               />
             </v-col>
           </v-row>
+          <v-row v-if="fragment">
+            <v-col
+              cols="12"
+              sm="6"
+              md="4"
+            >
+              <v-select
+                v-model="fragmentTarget"
+                hide-details
+                :label="$t('fui.mieru.tp.fragmentTarget')"
+                :items="fragmentTargets"
+              />
+            </v-col>
+            <v-col
+              cols="4"
+              sm="2"
+            >
+              <v-text-field
+                v-model.number="fragmentMinLen"
+                type="number"
+                min="0"
+                max="1024"
+                hide-details
+                :label="$t('fui.mieru.tp.fragmentMinLen')"
+              />
+            </v-col>
+            <v-col
+              cols="4"
+              sm="2"
+            >
+              <v-text-field
+                v-model.number="fragmentMaxLen"
+                type="number"
+                min="0"
+                max="1024"
+                hide-details
+                :label="$t('fui.mieru.tp.fragmentMaxLen')"
+              />
+            </v-col>
+            <v-col
+              cols="4"
+              sm="2"
+            >
+              <v-text-field
+                v-model.number="fragmentMaxCount"
+                type="number"
+                min="0"
+                max="16"
+                hide-details
+                :label="$t('fui.mieru.tp.fragmentMaxCount')"
+              />
+            </v-col>
+          </v-row>
           <v-row>
             <v-col
               cols="6"
@@ -293,8 +346,18 @@ const padMiddle = number('padding', 'maxMiddlePaddingLen', 0, 255)
 const padEnd = number('padding', 'maxEndPaddingLen', 0, 255)
 const fragment = flag('tcpFragment', 'enable')
 const fragmentSleep = number('tcpFragment', 'maxSleepMs', 0, 100)
+const fragmentTarget = text('tcpFragment', 'target')
+const fragmentMinLen = number('tcpFragment', 'minLen', 0, 1024)
+const fragmentMaxLen = number('tcpFragment', 'maxLen', 0, 1024)
+const fragmentMaxCount = number('tcpFragment', 'maxFragments', 0, 16)
 const seed = number(null, 'seed', 0, 2147483647)
 const unlockAll = flag(null, 'unlockAll')
+
+const fragmentTargets = computed(() => [
+  { title: i18n.global.t('fui.default'), value: '' },
+  { title: i18n.global.t('fui.mieru.tp.fragmentSession'), value: 'TCP_FRAGMENT_TARGET_SESSION' },
+  { title: i18n.global.t('fui.mieru.tp.fragmentFirstWrite'), value: 'TCP_FRAGMENT_TARGET_FIRST_WRITE' },
+])
 
 const lowModes = computed(() => [
   { title: i18n.global.t('fui.default'), value: '' },

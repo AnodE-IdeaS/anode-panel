@@ -19,6 +19,7 @@ import (
 	"github.com/sagernet/sing-box/log"
 	"github.com/sagernet/sing-box/option"
 	"github.com/sagernet/sing/common/bufio"
+	"github.com/sagernet/sing/common/bufio/deadline"
 	E "github.com/sagernet/sing/common/exceptions"
 	"github.com/sagernet/sing/common/logger"
 	M "github.com/sagernet/sing/common/metadata"
@@ -142,6 +143,7 @@ func (h *Inbound) NewConnection(ctx context.Context, conn net.Conn, metadata ada
 		recorder = newRecordingConn(conn)
 		conn = recorder
 	}
+	conn = st.NewDuplexConn(conn)
 	handshakeConn := conn
 	handshakeCfg := &h.protoConf
 
@@ -189,7 +191,7 @@ func (h *Inbound) NewConnection(ctx context.Context, conn net.Conn, metadata ada
 	case st.SessionTypeUoT:
 		h.logger.InfoContext(ctx, "inbound packet connection")
 		packetConn := st.NewUoTPacketConn(session.Conn)
-		h.router.RoutePacketConnectionEx(ctx, bufio.NewPacketConn(packetConn), metadata, onClose)
+		h.router.RoutePacketConnectionEx(ctx, deadline.NewPacketConn(bufio.NewPacketConn(packetConn)), metadata, onClose)
 	case st.SessionTypeMultiplex:
 		mux, err := st.AcceptMultiplexServer(session.Conn)
 		if err != nil {
@@ -212,5 +214,6 @@ func (h *Inbound) NewConnection(ctx context.Context, conn net.Conn, metadata ada
 func (h *Inbound) routeTCP(ctx context.Context, conn net.Conn, target string, metadata adapter.InboundContext) {
 	metadata.Destination = M.ParseSocksaddr(target)
 	h.logger.InfoContext(ctx, "inbound connection to ", metadata.Destination)
-	h.router.RouteConnectionEx(ctx, conn, metadata, nil)
+	// The end of a sniff is a read deadline: in the middle of a record it would lose the half already read.
+	h.router.RouteConnectionEx(ctx, deadline.NewConn(conn), metadata, nil)
 }

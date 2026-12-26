@@ -171,7 +171,7 @@ The installer uses an archive placed next to it instead of downloading one.
 | `bash f-ui-install.sh --masterdns-behind` | Move MasterDnsVPN from port 53 to `127.0.0.1:5300` |
 | `bash f-ui-install.sh --rollback` | Stop F-UI, start S-UI again, put MasterDnsVPN back on port 53 |
 | `bash f-ui-install.sh --uninstall` | Remove F-UI (S-UI and its database are left alone) |
-| `bash f-ui-install.sh --version=v1.6.10.4` | Install a specific release |
+| `bash f-ui-install.sh --version=v1.7.1.1` | Install a specific release |
 
 ---
 
@@ -201,12 +201,15 @@ set a **Seed** to make its picks the same on every restart.
 
 - **Nonce:** `Printable text` makes the start of each packet look like ASCII. Costs nothing.
 - **Max middle / end padding** and **Split TCP packets:** change packet sizes and timing. Almost free;
-  splitting adds a little delay.
+  splitting adds a little delay and can target either all session packets or only the first packet
+  of each TCP connection, with configurable fragment byte bounds (0–1024) and fragment count (2–16).
 - **Low entropy:** hides the encrypted data among padding bits, so it no longer looks random. It costs
   bandwidth (+15 % at 56/64 up to +100 % at 32/64), and the server uses it only for clients that use
   it too: the mieru app does (the `mierus://` link carries the pattern), Hiddify does not yet.
 
 Client and server do not need the same pattern; Hiddify clients keep working whatever you set here.
+Because F-UI uses mieru v3.41.0, older clients (mieru `<= v3.30.1` or mihomo `<= 1.19.23`) must
+update before connecting.
 
 ### Sudoku
 
@@ -400,6 +403,16 @@ Logs: `journalctl -u f-ui -n 100 --no-pager`.
 ---
 
 ## Changelog
+
+### v1.7.1.1 (2026-12-26)
+
+Updated every F-UI protocol addition and bundled asset to its latest upstream version (CottenDNS `ac8e86e`, Telegram proxy `mtg v2.3.0`, and `go-qrcode` were already at latest):
+
+- **Sudoku (`hiddify-sing-box` `c44e968`, Sudoku v0.5.2 codec):** switched to pooled buffers for much lower memory per connection, answered the original client's multiplex ping (preventing 15-second disconnects), stopped idle HTTP mask tunnels from waking 200 times per second, wrapped routed TCP/UoT streams with `deadline.NewConn` / `deadline.NewPacketConn` so sniffing never breaks Sudoku on slow links, and propagated half-close (`NewDuplexConn`, `Upstream`/`WriterReplaceable`, macOS/iOS fix).
+- **TrustTunnel (`hiddify/sing-trusttunnel` `hiddify` branch `5ee19eb`):** added `NeedAdditionalReadDeadline` so sing-box sniffing (and domain-based Iran routing) works on TrustTunnel connections, increased HTTP/2 server receive buffers to 16 MB/conn and 4 MB/stream for much faster uploads, preserved client UDP source addresses in replies, added dead HTTP/2 connection detection, and updated `tturl` v1/v2 emission.
+- **mieru (`v3.38.2` → `v3.41.0`):** added the new TCP fragment traffic-pattern controls (`target`, `minLen`, `maxLen`, `maxFragments`) to the panel form and links, tuned UDP retransmission, fixed UDP close data loss, stuck UDP open-session, goroutine leaks on restart, and private-IP egress bypass, added idle TCP cleanup, and optimized outbound memory allocation. Note: mieru `v3.41.0` requires clients newer than mieru `v3.30.1` or mihomo `1.19.23`.
+- **Soar (`v0.2.4` → `v0.2.6`):** major server-side reliability improvements for slow resolvers — holds a TLS stream's first record on port 443 and redials on slow tunnels, and adapts retransmission timeout up to 10 s based on ack RTT.
+- **Dependencies & assets:** updated `gobwas/ws` (`v1.4.0` → `v1.6.1`, fixing GHSA-w3c3-gp3p-3wxm and adding SIMD masking + RFC 6455 hardening) and the bundled **Inter** variable font (`5.3.1` → `6.0.0`).
 
 ### v1.7.1.0 (2026-12-26)
 
