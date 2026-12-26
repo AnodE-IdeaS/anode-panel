@@ -19,6 +19,7 @@ routing, TLS and DNS pages. Your S-UI database works in F-UI as it is.
 - [Connect: the client's page and Hiddify](#connect-the-clients-page-and-hiddify)
 - [Update, back up, roll back](#update-back-up-roll-back)
 - [Troubleshooting](#troubleshooting)
+- [Changelog](#changelog)
 - [For developers](#for-developers)
 
 ---
@@ -395,6 +396,70 @@ DNS tunnels are much slower than the other protocols. Use them when the others a
 | Telegram proxy link does nothing | Open it on a device with Telegram installed. If Telegram shows the proxy as unavailable, check the port is open and the client is attached to the MTProto inbound; check the server's clock (fake TLS refuses clients whose time is far off). |
 
 Logs: `journalctl -u f-ui -n 100 --no-pager`.
+
+---
+
+## Changelog
+
+### v1.7.1.0 (2026-12-26)
+
+Synced to upstream **S-UI v1.7.1** (from v1.6.11) and **sing-box v1.14.11**.
+
+**Upstream S-UI v1.7.0 – v1.7.1:**
+- Upgraded sing-box core to **v1.14.11** (via v1.14.10) and Go to **1.27.5**, adding the `http2legacy` build tag to keep HTTP/2 connection reuse and reset working.
+- Moved route rules, DNS servers, and DNS rules into dedicated database tables with per-item editing, rule naming, drag-and-drop table reordering, and individual enable/disable toggles.
+- Added hot-reloading for route rules, rule-sets, and DNS changes without restarting the sing-box core, plus pre-save validation so invalid routing configs are rejected before being stored.
+- Auto-detected rule-set format from URL extensions during import.
+
+**Upstream S-UI v1.6.12:**
+- Added changes-log management: clear all entries, enable or disable logging, and configure retention age.
+- Added OpenVPN (`.ovpn`) and WireGuard (`.conf`) endpoint import, OpenVPN QR codes, and OpenVPN TLS enhancements.
+- Cloned inbounds now save disabled by default and keep multi-domain ports in step; disabled inbounds remain disabled when changing protocol type in the form.
+- Hardened subscriptions: drop proxies and outbounds a client lacks from Clash and JSON templates, rename colliding external node tags, match domain rule-sets before IP rule-sets in JSON subscriptions, restore pinned self-signed certificate fingerprints in Clash, and cap external subscription size, headers, and nesting depth.
+- Security and reliability improvements: database-backed panel sessions (revoked on logout, password change, or CLI reset), per-IPv6 `/64` login rate limiting, stricter CSRF/SameOrigin/domain/trusted-proxy checks, immediate disconnection of removed or re-keyed user sessions across protocols, safe backup restore (stripping host-writing options with automatic rollback on failure), and preserving operator-edited service unit files across in-panel updates.
+
+**F-UI changes:**
+- Integrated F-UI's core Iran routing rules into S-UI v1.7's `buildConfig` and `detached.Go` lifecycle so hot-reloaded routing keeps Iran rules active.
+- Preserved custom `Profile-Web-Page-Url` subscription headers configured by the operator instead of overwriting them with the default client page URL.
+- Updated `f-ui-install.sh` to recognize S-UI up to `1.7.1` and to keep the shipped `f-ui.service` copy beside the binary for safe in-panel updates.
+- Refreshed all F-UI patches and `FuiIranRules` for S-UI v1.7.1 compatibility.
+
+### v1.6.11.0 (2026-12-13)
+
+Synced to upstream **S-UI v1.6.11** and **sing-box v1.14.9**.
+
+- Added **Trusted Proxies** setting (`X-Forwarded-*` headers are trusted only from configured proxies; loopback by default).
+- Added stale-page config save protection (`configStamp`) and automatic page reload after a restore or restart.
+- Added interactive admin password reset with confirmation and CLI/script TLS certificate & key path configuration.
+- Preserved Hysteria2 Gecko/BBR options in external links and Naive UDP-over-TCP in share links.
+
+### v1.6.10.5 (2026-12-09)
+
+- Apps identifying as **Hiddify** (including AnodE) now automatically receive the sing-box JSON subscription so Sudoku and TrustTunnel reach them out of the box.
+- Added `?format=links` to explicitly request plain links regardless of the app's User-Agent.
+- Added retry logic in CI for transient Go module proxy errors.
+
+### v1.6.10.4 (2026-12-09)
+
+- Added **TrustTunnel** inbound built from Hiddify's `sing-trusttunnel`, serving HTTP/2 (TCP) and HTTP/3 (QUIC) from one TLS config, with per-client logins (automatically back-filled for existing clients), `tt://` share links, and Hiddify JSON subscriptions.
+- Added optional **mieru traffic pattern** configuration (printable nonces, padding, TCP splitting, low entropy) in the panel form and `mierus://` links.
+- Added **Sudoku custom byte layouts** (`custom_tables`) in the panel form and JSON subscriptions.
+
+### v1.6.10.3 (2026-12-08)
+
+- Added **Telegram proxy (MTProto with fake TLS)** powered by `mtg` v2 inside the core, with per-client secrets, dynamic record sizing (DRS), doppelganger site imitation, replay protection, and `https://t.me/proxy` links.
+- Added **Iranian sites and IPs routing** directly in the sing-box core (`Direct`, `Block`, or `No rule`) with per-client overrides and daily refreshed Chocolate4U rule-sets.
+- Added **a dedicated page for every client** when opening a subscription link in a browser: usage and expiry (with Persian calendar in Persian), three Iran-routing subscription variants (`direct`, `block`, `none`) for JSON, Clash, and Happ, one-tap app import buttons, per-config QR codes, Telegram proxy button, and bilingual light/dark themes.
+
+### v1.6.10.2 (2026-12-08)
+
+Initial F-UI release, based on **S-UI v1.6.10**.
+
+- Added **mieru**, **Sudoku** (from `hiddify-sing-box`), **CottenDNS** (MasterDnsVPN-compatible), and **Soar** (Ed25519 key-pinned) inbounds with panel forms, share links, and JSON outbounds.
+- Added a shared UDP/TCP **port 53 multiplexer** for all DNS tunnels with domain-based routing, fallback forwarding for standalone MasterDnsVPN (`127.0.0.1:5300`), and port-25 / private-IP protection.
+- Redesigned the panel interface with a grouped floating sidebar, flat cards, bundled Inter and Vazirmatn fonts, light/dark themes with five accent colours, and full Persian translations.
+- Added automatic database migration on every start and `f-ui-install.sh` with S-UI takeover, `--rollback`, `--masterdns-behind`, `--uninstall`, and automatic port-53 cleanup from `systemd-resolved`.
+- Set up automated GitHub Actions CI/CD for static Linux `amd64` and `arm64` releases.
 
 ---
 
