@@ -202,11 +202,11 @@ def cmd_release_notes(version: str, out_path: str | None) -> None:
         "### Quick Install / Upgrade",
         "",
         "```bash",
-        "curl -fsSLO https://github.com/rahaanet2025/anode-panel/releases/latest/download/anode-panel-install.sh",
+        "curl -fsSLO https://github.com/AnodE-IdeaS/anode-panel/releases/latest/download/anode-panel-install.sh",
         "sudo bash anode-panel-install.sh",
         "```",
         "",
-        "`SHA256SUMS` lists the checksums for `anode-panel-linux-amd64.tar.gz` and `anode-panel-linux-arm64.tar.gz`. Full documentation: [English](https://github.com/rahaanet2025/anode-panel/blob/main/README.md) · [فارسی](https://github.com/rahaanet2025/anode-panel/blob/main/README.fa.md).",
+        "`SHA256SUMS` lists the checksums for `anode-panel-linux-amd64.tar.gz` and `anode-panel-linux-arm64.tar.gz`. Full documentation: [English](https://github.com/AnodE-IdeaS/anode-panel/blob/main/README.md) · [فارسی](https://github.com/AnodE-IdeaS/anode-panel/blob/main/README.fa.md).",
         "",
     ]
     output = "\n".join(parts)

@@ -142,7 +142,7 @@ If MasterDnsVPN is running: `cp /root/server_config.toml /root/server_config.tom
 On the server,
 
 ```bash
-bash <(curl -fsSL https://github.com/rahaanet2025/anode-panel/releases/latest/download/anode-panel-install.sh)
+bash <(curl -fsSL https://github.com/AnodE-IdeaS/anode-panel/releases/latest/download/anode-panel-install.sh)
 ```
 
 If the server cannot reach GitHub, download `anode-panel-install.sh` and `anode-panel-linux-amd64.tar.gz` (or
@@ -409,7 +409,7 @@ Every release updates both this file and [README.fa.md](README.fa.md); CI automa
 
 ### v1.7.1.3 (2026-12-27)
 
-Full rebrand from **F-UI** to **AnodE Panel** (`rahaanet2025/anode-panel`) with a new vector favicon & logo matching the [AnodE](https://github.com/rahaanet2025/anode) client app.
+Full rebrand from **F-UI** to **AnodE Panel** (`AnodE-IdeaS/anode-panel`) with a new vector favicon & logo matching the [AnodE](https://github.com/AnodE-IdeaS/anode) client app.
 
 - **New AnodE Panel favicon & brand artwork:** designed a crisp vector SVG icon matching the AnodE client app (deep navy rounded badge with cyan-to-violet glowing "A" monogram and warm gold-amber orbital swoosh), shipped as both `favicon.svg` and multi-resolution `favicon.ico` (16/32/48/64px) with cache-busting links in `index.html`, PWA icons (`192px` / `512px`), sidebar logo, and inline SVG on the client's subscription page.
 - **Complete rebrand to AnodE Panel:** renamed panel title, sidebar brand, client page header/footer, Linux systemd unit (`anode-panel.service`), install path (`/usr/local/anode-panel`), CLI menu (`/usr/bin/anode-panel`), release archives (`anode-panel-linux-{amd64,arm64}.tar.gz`), and installer (`anode-panel-install.sh`).

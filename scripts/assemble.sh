@@ -15,7 +15,7 @@ OUT=${1:-$ROOT/src}
 . "$ROOT/UPSTREAM"
 # The GitHub repository releases and updates come from: the one being built
 # on GitHub Actions, or ANODE_PANEL_REPO=owner/name for a build elsewhere.
-ANODE_PANEL_REPO=${ANODE_PANEL_REPO:-${FUI_REPO:-${GITHUB_REPOSITORY:-rahaanet2025/anode-panel}}}
+ANODE_PANEL_REPO=${ANODE_PANEL_REPO:-${FUI_REPO:-${GITHUB_REPOSITORY:-AnodE-IdeaS/anode-panel}}}
 
 fetch() { # repo commit dir
   rm -rf "$3"; mkdir -p "$3"

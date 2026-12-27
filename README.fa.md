@@ -169,7 +169,7 @@ cp /root/server_config.toml /root/server_config.toml.bak
 </div>
 
 ```bash
-bash <(curl -fsSL https://github.com/rahaanet2025/anode-panel/releases/latest/download/anode-panel-install.sh)
+bash <(curl -fsSL https://github.com/AnodE-IdeaS/anode-panel/releases/latest/download/anode-panel-install.sh)
 ```
 
 <div dir="rtl">
@@ -591,7 +591,7 @@ journalctl -u anode-panel -n 100 --no-pager
 
 ### نسخه‌ی 1.7.1.3 (⁦2026-12-27⁩)
 
-تغییر نام و بازآفرینی کامل برند از **F-UI** به **پنل آنود (AnodE Panel)** در مخزن ⁦`rahaanet2025/anode-panel`⁩ همراه با فاوآیکون و لوگوی جدید هماهنگ با کلاینت [AnodE](https://github.com/rahaanet2025/anode).
+تغییر نام و بازآفرینی کامل برند از **F-UI** به **پنل آنود (AnodE Panel)** در مخزن ⁦`AnodE-IdeaS/anode-panel`⁩ همراه با فاوآیکون و لوگوی جدید هماهنگ با کلاینت [AnodE](https://github.com/AnodE-IdeaS/anode).
 
 - **فاوآیکون و لوگوی جدید AnodE Panel:** طراحی لوگوی برداری (SVG) هماهنگ با اپ کلاینت AnodE (پس‌زمینه‌ی سرمه‌ای تیره با حرف «A» درخشان فیروزه‌ای-بنفش و قوس طلایی)، همراه با انتشار هم‌زمان ⁦`favicon.svg`⁩ و ⁦`favicon.ico`⁩ چنداندازه (۱۶ تا ۶۴ پیکسل) با پارامتر ضدکش در ⁦`index.html`⁩، آیکون‌های PWA (۱۹۲ و ۵۱۲ پیکسل)، لوگوی نوار کناری و آیکون صفحه‌ی اختصاصی کاربر.
 - **تغییر نام کامل به AnodE Panel:** تغییر نام عنوان پنل، نوار کناری، صفحه‌ی کاربر، سرویس لینوکس (⁦`anode-panel.service`⁩)، مسیر نصب (⁦`/usr/local/anode-panel`⁩)، دستور منو (⁦`/usr/bin/anode-panel`⁩)، آرشیوهای انتشار (⁦`anode-panel-linux-amd64.tar.gz`⁩ و ⁦`arm64`⁩) و اسکریپت نصب (⁦`anode-panel-install.sh`⁩).
