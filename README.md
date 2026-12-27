@@ -1,4 +1,4 @@
-<p align="right"><a href="README.fa.md">فارسی</a> · <b>English</b></p>
+<p align="right"><a href="README.fa.md">فارسی</a> · <b>English</b> · <a href="https://t.me/AnodE_IdeaS">Telegram</a></p>
 
 # AnodE Panel
 

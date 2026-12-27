@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-<p align="right"><b>فارسی</b> · <a href="README.md">English</a></p>
+<p align="right"><b>فارسی</b> · <a href="README.md">English</a> · <a href="https://t.me/AnodE_IdeaS">کانال تلگرام</a></p>
 
 # پنل آنود (AnodE Panel)
 
