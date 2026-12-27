@@ -38,21 +38,21 @@ func fuiMigrate() error {
 			return err
 		}
 		if changed > 0 {
-			fmt.Printf("f-ui: added mieru credentials to %d client(s)\n", changed)
+			fmt.Printf("anode-panel: added mieru credentials to %d client(s)\n", changed)
 		}
 		changed, err = addMTProtoClientConfig(tx)
 		if err != nil {
 			return err
 		}
 		if changed > 0 {
-			fmt.Printf("f-ui: added Telegram proxy secrets to %d client(s)\n", changed)
+			fmt.Printf("anode-panel: added Telegram proxy secrets to %d client(s)\n", changed)
 		}
 		changed, err = addTrustTunnelClientConfig(tx)
 		if err != nil {
 			return err
 		}
 		if changed > 0 {
-			fmt.Printf("f-ui: added TrustTunnel credentials to %d client(s)\n", changed)
+			fmt.Printf("anode-panel: added TrustTunnel credentials to %d client(s)\n", changed)
 		}
 		return nil
 	})
@@ -110,7 +110,7 @@ func addMieruClientConfig(tx *gorm.DB) (int, error) {
 		cfg := map[string]json.RawMessage{}
 		if len(client.Config) > 0 {
 			if err := json.Unmarshal(client.Config, &cfg); err != nil {
-				fmt.Printf("f-ui: skipping client %q, cannot parse config: %v\n", client.Name, err)
+				fmt.Printf("anode-panel: skipping client %q, cannot parse config: %v\n", client.Name, err)
 				continue
 			}
 		}

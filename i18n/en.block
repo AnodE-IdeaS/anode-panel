@@ -62,7 +62,7 @@
       maxSessions: "Max sessions (0 = default)",
       fallback: "Other zones go to",
       allowPrivate: "Allow private addresses",
-      help: "In DNS, delegate {domain} to this server: an NS record for {domain} pointing to a name with an A record for this server's IP. UDP and TCP port 53 must be open. Every DNS tunnel on this server shares port 53; set 'Other zones go to' to keep another DNS tunnel (for example MasterDnsVPN on 127.0.0.1:5300) working behind F-UI.",
+      help: "In DNS, delegate {domain} to this server: an NS record for {domain} pointing to a name with an A record for this server's IP. UDP and TCP port 53 must be open. Every DNS tunnel on this server shares port 53; set 'Other zones go to' to keep another DNS tunnel (for example MasterDnsVPN on 127.0.0.1:5300) working behind AnodE Panel.",
     },
     trusttunnel: {
       network: "Listen on",

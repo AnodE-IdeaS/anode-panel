@@ -1,10 +1,11 @@
-name: Build F-UI
+name: Build AnodE Panel
 
 on:
   workflow_dispatch:
   push:
     branches: [main, dev]
     tags: ["v*"]
+    paths-ignore: ["**.md"]
 
 permissions:
   contents: write
@@ -47,8 +48,8 @@ jobs:
           cp "$GITHUB_WORKSPACE"/ci-out/SHA256SUMS . 2>/dev/null || true
           printf 'run %s\ncommit %s\nref %s\nresult %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$GITHUB_REF" "${{ steps.build.outcome }}" > STATUS
           git init -q -b ci-logs
-          git config user.name f-ui-ci
-          git config user.email f-ui-ci@users.noreply.github.com
+          git config user.name anode-panel-ci
+          git config user.email anode-panel-ci@users.noreply.github.com
           git add -A
           git commit -q -m "CI $GITHUB_RUN_ID: ${{ steps.build.outcome }} for ${GITHUB_SHA:0:7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs
@@ -56,9 +57,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: f-ui
+          name: anode-panel
           path: |
-            ci-out/f-ui-linux-*.tar.gz
+            ci-out/anode-panel-linux-*.tar.gz
             ci-out/SHA256SUMS
           if-no-files-found: ignore
 
@@ -69,11 +70,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V="v$(cat src/config/version)"
-          FILES="ci-out/f-ui-linux-amd64.tar.gz ci-out/f-ui-linux-arm64.tar.gz ci-out/SHA256SUMS src/f-ui-install.sh"
+          VER="$(cat src/config/version)"
+          V="v${VER}"
+          python3 scripts/changelog.py release-notes --version "$VER" --out release-notes.md
+          FILES="ci-out/anode-panel-linux-amd64.tar.gz ci-out/anode-panel-linux-arm64.tar.gz ci-out/SHA256SUMS src/anode-panel-install.sh"
           if gh release view "$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$V" --title "AnodE Panel $V" --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
             gh release upload "$V" $FILES --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$V" $FILES --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "F-UI $V" \
-              --notes "F-UI $V: S-UI 1.7.1 with mieru, Sudoku, TrustTunnel, CottenDNS, Soar and a Telegram proxy. Install: bash f-ui-install.sh"
+            gh release create "$V" $FILES --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "AnodE Panel $V" --notes-file release-notes.md
           fi

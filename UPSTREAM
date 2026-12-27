@@ -1,4 +1,4 @@
-# Sources F-UI is assembled from (scripts/assemble.sh)
+# Sources AnodE Panel is assembled from (scripts/assemble.sh)
 SUI_REPO=https://github.com/alireza0/s-ui.git
 SUI_COMMIT=41263f717d4d21b43f3f4f7ef2fbaed8455527f4
 FRONTEND_REPO=https://github.com/alireza0/s-ui-frontend.git

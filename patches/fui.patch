@@ -80,10 +80,10 @@
  const loading:Ref = inject('loading')?? ref(false)
  
 -// Change page title
--document.title = "F-UI " + document.location.hostname
+-document.title = "AnodE Panel " + document.location.hostname
 +// The page title is the panel's name only: the server's address would show
 +// in every tab, bookmark and shared screenshot.
-+document.title = "F-UI"
++document.title = "AnodE Panel"
  </script>
  
  <style>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CI build: assemble, check and compile F-UI. Every step's output goes to
+# CI build: assemble, check and compile AnodE Panel. Every step's output goes to
 # ci-out/ci.log, which the workflow publishes on the ci-logs branch so the
 # result can be read without access to the Actions UI.
 set -uo pipefail
@@ -33,6 +33,7 @@ finish() {
   exit $STATUS
 }
 
+run "verify changelogs" python3 "$ROOT/scripts/changelog.py" check || finish
 run assemble bash "$ROOT/scripts/assemble.sh" "$ROOT/src" || finish
 cd "$ROOT/src"
 . ./build-tags.sh
@@ -59,10 +60,10 @@ for arch in amd64 arm64; do
   cc=gcc; [[ $arch == arm64 ]] && cc=aarch64-linux-gnu-gcc
   run "build $arch" env CGO_ENABLED=1 GOOS=linux GOARCH=$arch CC=$cc \
     go build -trimpath -ldflags "$LDF -linkmode external -extldflags '-static'" -tags "$TAGS" -o "build-$arch/sui" main.go || continue
-  rm -rf "pkg-$arch/f-ui" && mkdir -p "pkg-$arch/f-ui"
-  cp "build-$arch/sui" f-ui.sh f-ui.service "pkg-$arch/f-ui/"
-  tar -C "pkg-$arch" -czf "$OUT/f-ui-linux-$arch.tar.gz" f-ui
+  rm -rf "pkg-$arch/anode-panel" && mkdir -p "pkg-$arch/anode-panel"
+  cp "build-$arch/sui" anode-panel.sh anode-panel.service "pkg-$arch/anode-panel/"
+  tar -C "pkg-$arch" -czf "$OUT/anode-panel-linux-$arch.tar.gz" anode-panel
 done
 [[ -x build-amd64/sui ]] && run "smoke test" ./build-amd64/sui -v
-(cd "$OUT" && ls f-ui-linux-*.tar.gz >/dev/null 2>&1 && sha256sum f-ui-linux-*.tar.gz > SHA256SUMS && cat SHA256SUMS >> "$LOG")
+(cd "$OUT" && ls anode-panel-linux-*.tar.gz >/dev/null 2>&1 && sha256sum anode-panel-linux-*.tar.gz > SHA256SUMS && cat SHA256SUMS >> "$LOG")
 finish

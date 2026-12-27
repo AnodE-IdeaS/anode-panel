@@ -10,22 +10,13 @@
   >
     <div class="fui-brand">
       <span class="fui-appicon">
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
+        <img
+          :src="logoUrl"
+          alt="AnodE Panel"
         >
-          <path
-            d="M7 4.5h10.5M7 4.5v15M7 11.5h8"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
       </span>
       <div style="min-width:0;flex:1">
-        <b>F-UI</b>
+        <b>AnodE Panel</b>
         <small>{{ $t('fui.tagline') }}</small>
       </div>
       <v-icon
@@ -74,7 +65,7 @@
           />
         </v-list>
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span><i class="fui-dot" />F-UI {{ version }}</span>
+          <span><i class="fui-dot" />AnodE Panel {{ version }}</span>
           <a
             href="https://github.com/alireza0/s-ui"
             target="_blank"
@@ -91,6 +82,7 @@ import { computed } from 'vue'
 import router from '@/router'
 import { logout } from '@/plugins/httputil'
 import Data from '@/store/modules/data'
+import logoUrl from '@/assets/logo.svg'
 
 const props = defineProps<{ isMobile: boolean, displayDrawer: boolean }>()
 defineEmits<{ toggleDrawer: [] }>()

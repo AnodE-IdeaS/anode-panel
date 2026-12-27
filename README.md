@@ -1,18 +1,18 @@
 <p align="right"><a href="README.fa.md">فارسی</a> · <b>English</b></p>
 
-# F-UI
+# AnodE Panel
 
-**F-UI is a web panel for running a proxy server.** It is [S-UI](https://github.com/alireza0/s-ui) — the
+**AnodE Panel is a web panel for running a proxy server.** It is [S-UI](https://github.com/alireza0/s-ui) — the
 sing-box panel by **alireza0** — with six more protocols built in (**mieru**, **Sudoku**,
 **TrustTunnel**, **CottenDNS**, **Soar** and a **Telegram proxy**), Iran routing rules in the core, a page of their
-own for every client, a redesigned interface, and an installer that can take over an existing S-UI
-server without losing anything.
+own for every client, a redesigned interface, and an installer that can seamlessly take over an existing **F-UI** or **S-UI**
+server without losing anything. *(Previously named F-UI.)*
 
-Everything S-UI does, F-UI still does: the same inbounds, clients, traffic limits, subscriptions,
-routing, TLS and DNS pages. Your S-UI database works in F-UI as it is.
+Everything S-UI does, AnodE Panel still does: the same inbounds, clients, traffic limits, subscriptions,
+routing, TLS and DNS pages. Your S-UI database works in AnodE Panel as it is.
 
 - [Credits](#credits)
-- [What F-UI adds](#what-f-ui-adds)
+- [What AnodE Panel adds](#what-anode-panel-adds)
 - [Install](#install)
 - [Set up the new protocols](#set-up-the-new-protocols)
 - [Iranian sites: direct or blocked](#iranian-sites-direct-or-blocked)
@@ -26,32 +26,32 @@ routing, TLS and DNS pages. Your S-UI database works in F-UI as it is.
 
 ## Credits
 
-F-UI exists because of other people's work. Thank you to:
+AnodE Panel exists because of other people's work. Thank you to:
 
-| Project | Author | What F-UI uses | Licence |
+| Project | Author | What AnodE Panel uses | Licence |
 |---|---|---|---|
-| [S-UI](https://github.com/alireza0/s-ui) and [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | The whole panel: backend, database, subscriptions, interface. F-UI is S-UI 1.7.1 with additions. | GPL-3.0 |
+| [S-UI](https://github.com/alireza0/s-ui) and [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | The whole panel: backend, database, subscriptions, interface. AnodE Panel is S-UI 1.7.1 with additions. | GPL-3.0 |
 | [sing-box](https://github.com/SagerNet/sing-box) | SagerNet | The proxy core inside the panel | GPL-3.0 |
-| [hiddify-sing-box](https://github.com/hiddify/hiddify-sing-box), [Hiddify app](https://github.com/hiddify/hiddify-app), [ray2sing](https://github.com/hiddify/ray2sing) | Hiddify | The Sudoku implementation and the TrustTunnel inbound (the same code the Hiddify app runs), and the link formats F-UI writes | GPL-3.0 |
+| [hiddify-sing-box](https://github.com/hiddify/hiddify-sing-box), [Hiddify app](https://github.com/hiddify/hiddify-app), [ray2sing](https://github.com/hiddify/ray2sing) | Hiddify | The Sudoku implementation and the TrustTunnel inbound (the same code the Hiddify app runs), and the link formats AnodE Panel writes | GPL-3.0 |
 | [mieru](https://github.com/enfein/mieru) | enfein | The mieru server | GPL-3.0 |
 | [sing-trusttunnel](https://github.com/xchacha20-poly1305/sing-trusttunnel) ([Hiddify's branch](https://github.com/hiddify/sing-trusttunnel)) | xchacha20-poly1305, Hiddify | The TrustTunnel server (built in from source); the protocol is [TrustTunnel](https://github.com/TrustTunnel/TrustTunnel)'s | GPL-3.0 |
 | [CottenDNS](https://github.com/WhiteDNS/CottenDNS) | WhiteDNS | The CottenDNS server (included in `third_party/cottendns`) | MIT |
 | [Soar](https://github.com/getlantern/soar) | Lantern | The Soar server | Apache-2.0 |
 | [mtg](https://github.com/9seconds/mtg) | 9seconds | The Telegram proxy (MTProto with fake TLS) | MIT |
-| [Iran-sing-box-rules](https://github.com/Chocolate4U/Iran-sing-box-rules), [Iran-clash-rules](https://github.com/Chocolate4U/Iran-clash-rules), [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) | Chocolate4U | The lists of Iranian domains and IP ranges, downloaded daily (not included in F-UI) | GPL-3.0 |
+| [Iran-sing-box-rules](https://github.com/Chocolate4U/Iran-sing-box-rules), [Iran-clash-rules](https://github.com/Chocolate4U/Iran-clash-rules), [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) | Chocolate4U | The lists of Iranian domains and IP ranges, downloaded daily (not included in AnodE Panel) | GPL-3.0 |
 | [go-qrcode](https://github.com/skip2/go-qrcode) | skip2 | QR codes on the client's page | MIT |
 | [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The panel's Latin typeface, bundled so the panel looks the same on every system | SIL OFL 1.1 |
 | [Vazirmatn](https://fonts.google.com/specimen/Vazirmatn) | Saber Rastikerdar | The panel's and client page's Persian variable typeface (weights 100–900), bundled so Persian renders the same on every system | SIL OFL 1.1 |
 
-**If F-UI is useful to you, please support the original developer of S-UI:
-[donate.alireza0.dev](https://donate.alireza0.dev).** F-UI would not exist without S-UI.
+**If AnodE Panel is useful to you, please support the original developer of S-UI:
+[donate.alireza0.dev](https://donate.alireza0.dev).** AnodE Panel would not exist without S-UI.
 
-F-UI is not affiliated with or endorsed by any of these projects. Problems in F-UI should be reported
+AnodE Panel is not affiliated with or endorsed by any of these projects. Problems in AnodE Panel should be reported
 here, not to them.
 
 ---
 
-## What F-UI adds
+## What AnodE Panel adds
 
 ### Six protocols
 
@@ -66,7 +66,7 @@ here, not to them.
 
 ### Light on the server
 
-F-UI stays one program with one sing-box core, like S-UI. A protocol costs nothing until an inbound
+AnodE Panel stays one program with one sing-box core, like S-UI. A protocol costs nothing until an inbound
 uses it: nothing listens and nothing runs in the background for protocols you do not use. The added
 protocols are built from source into the same program and share the code sing-box already carries
 (TrustTunnel uses the same QUIC and HTTP/2 code as Hysteria2 and naive), so the download and memory
@@ -95,7 +95,7 @@ subscription (apps still get the subscription from the same link):
 - the Telegram proxy with an **Open in Telegram** button;
 - every config on its own, with a QR code;
 - the apps for Android, iPhone, Windows, macOS and Linux, with download links and steps;
-- Persian and English, light and dark, in F-UI's look. The page loads nothing from other sites.
+- Persian and English, light and dark, in AnodE Panel's look. The page loads nothing from other sites.
 
 Apps that show a profile's website (Hiddify, Happ) link to this page.
 
@@ -103,7 +103,7 @@ Apps that show a profile's website (Hiddify, Happ) link to this page.
 
 All DNS-tunnel inbounds on a server share UDP and TCP port 53 and are told apart by their domain.
 Queries for any other domain go to a fallback you choose (**Other zones go to**), so an existing
-**MasterDnsVPN** server keeps working behind F-UI on `127.0.0.1:5300`, with its links unchanged.
+**MasterDnsVPN** server keeps working behind AnodE Panel on `127.0.0.1:5300`, with its links unchanged.
 
 DNS tunnels never connect to port 25 (to stop spam), and do not reach private addresses (your
 server's local network and the panel itself) unless you turn on **Allow private addresses**.
@@ -113,7 +113,7 @@ server's local network and the panel itself) unless you turn on **Allow private 
 - A calmer look: floating sidebar grouped into Proxy / Routing / Panel, flat cards with thin borders,
   compact type.
 - Light and dark themes, plus five accent colours (in the theme menu at the top right).
-- Full Persian translation of everything F-UI adds.
+- Full Persian translation of everything AnodE Panel adds.
 - Help text under each new protocol explaining what to set and how clients connect.
 
 ### An installer that respects what you already run
@@ -121,7 +121,7 @@ server's local network and the panel itself) unless you turn on **Allow private 
 - **Takes over S-UI**: copies its database, so the panel address, login, inbounds, clients and
   subscription links stay the same. S-UI is stopped and disabled, not deleted.
 - **Rolls back** to S-UI with one command.
-- **Moves MasterDnsVPN behind F-UI** with one command, keeping a backup of its config.
+- **Moves MasterDnsVPN behind AnodE Panel** with one command, keeping a backup of its config.
 - Frees port 53 from systemd-resolved's stub listener without breaking the server's own DNS.
 - Upgrades the database automatically on install and on every start.
 
@@ -142,24 +142,24 @@ If MasterDnsVPN is running: `cp /root/server_config.toml /root/server_config.tom
 On the server,
 
 ```bash
-bash <(curl -fsSL https://github.com/rahaanet2025/f-ui/releases/latest/download/f-ui-install.sh)
+bash <(curl -fsSL https://github.com/rahaanet2025/anode-panel/releases/latest/download/anode-panel-install.sh)
 ```
 
-If the server cannot reach GitHub, download `f-ui-install.sh` and `f-ui-linux-amd64.tar.gz` (or
+If the server cannot reach GitHub, download `anode-panel-install.sh` and `anode-panel-linux-amd64.tar.gz` (or
 `arm64`) from the [latest release](../../releases/latest) on your computer, copy both into one folder
 on the server, and run:
 
 ```bash
-cd /root && bash f-ui-install.sh
+cd /root && bash anode-panel-install.sh
 ```
 
 The installer uses an archive placed next to it instead of downloading one.
 
 ### 3. What happens
 
-- **S-UI found:** F-UI asks to take it over, copies its database and starts in its place. Open the
+- **S-UI found:** AnodE Panel asks to take it over, copies its database and starts in its place. Open the
   panel at the same address and sign in with the same username and password.
-- **Fresh server:** F-UI installs with a new database. Run `f-ui` for the menu (admin login, panel
+- **Fresh server:** AnodE Panel installs with a new database. Run `anode-panel` for the menu (admin login, panel
   address, logs).
 - At the end the installer prints the panel address.
 
@@ -167,12 +167,12 @@ The installer uses an archive placed next to it instead of downloading one.
 
 | Command | What it does |
 |---|---|
-| `bash f-ui-install.sh` | Install or upgrade; takes over S-UI if it is installed |
-| `bash f-ui-install.sh --yes` | The same, without questions |
-| `bash f-ui-install.sh --masterdns-behind` | Move MasterDnsVPN from port 53 to `127.0.0.1:5300` |
-| `bash f-ui-install.sh --rollback` | Stop F-UI, start S-UI again, put MasterDnsVPN back on port 53 |
-| `bash f-ui-install.sh --uninstall` | Remove F-UI (S-UI and its database are left alone) |
-| `bash f-ui-install.sh --version=v1.7.1.2` | Install a specific release |
+| `bash anode-panel-install.sh` | Install or upgrade; takes over S-UI if it is installed |
+| `bash anode-panel-install.sh --yes` | The same, without questions |
+| `bash anode-panel-install.sh --masterdns-behind` | Move MasterDnsVPN from port 53 to `127.0.0.1:5300` |
+| `bash anode-panel-install.sh --rollback` | Stop AnodE Panel, start S-UI again, put MasterDnsVPN back on port 53 |
+| `bash anode-panel-install.sh --uninstall` | Remove AnodE Panel (S-UI and its database are left alone) |
+| `bash anode-panel-install.sh --version=v1.7.1.2` | Install a specific release |
 
 ---
 
@@ -209,7 +209,7 @@ set a **Seed** to make its picks the same on every restart.
   it too: the mieru app does (the `mierus://` link carries the pattern), Hiddify does not yet.
 
 Client and server do not need the same pattern; Hiddify clients keep working whatever you set here.
-Because F-UI uses mieru v3.41.0, older clients (mieru `<= v3.30.1` or mihomo `<= 1.19.23`) must
+Because AnodE Panel uses mieru v3.41.0, older clients (mieru `<= v3.30.1` or mihomo `<= 1.19.23`) must
 update before connecting.
 
 ### Sudoku
@@ -311,18 +311,18 @@ to them too.
 
 ### Keeping MasterDnsVPN working (if you already run it)
 
-MasterDnsVPN and F-UI cannot both listen on port 53, so F-UI listens and passes MasterDnsVPN's
+MasterDnsVPN and AnodE Panel cannot both listen on port 53, so AnodE Panel listens and passes MasterDnsVPN's
 queries on. Do these two steps back to back, because port 53 is unanswered in between:
 
 ```bash
-bash f-ui-install.sh --masterdns-behind      # MasterDnsVPN moves to 127.0.0.1:5300
+bash anode-panel-install.sh --masterdns-behind      # MasterDnsVPN moves to 127.0.0.1:5300
 ```
 
 Then immediately add a CottenDNS or Soar inbound with **Other zones go to** = `127.0.0.1:5300`.
 Your existing MasterDnsVPN domain and links keep working unchanged. Test:
 
 ```bash
-dig @YOUR_SERVER_IP test.r.example.com TXT    # answered by MasterDnsVPN through F-UI
+dig @YOUR_SERVER_IP test.r.example.com TXT    # answered by MasterDnsVPN through AnodE Panel
 dig @YOUR_SERVER_IP test.c.example.com TXT    # answered by CottenDNS
 ```
 
@@ -367,20 +367,20 @@ DNS tunnels are much slower than the other protocols. Use them when the others a
 ## Update, back up, roll back
 
 - **Update:** run the install command again (or copy the new files from the
-  [latest release](../../releases/latest) and run `bash f-ui-install.sh`). The database is backed up first to
-  `/usr/local/f-ui/db/f-ui.db.before-<version>`.
-- **Back up / restore:** **Home → Backup & Restore**. A backup from S-UI can be restored into F-UI;
+  [latest release](../../releases/latest) and run `bash anode-panel-install.sh`). The database is backed up first to
+  `/usr/local/anode-panel/db/anode-panel.db.before-<version>`.
+- **Back up / restore:** **Home → Backup & Restore**. A backup from S-UI can be restored into AnodE Panel;
   it is upgraded automatically and every client gets mieru and TrustTunnel logins. The database being replaced is
-  kept next to it as `f-ui.db.backup-<date>`.
-- **Roll back to S-UI:** `bash f-ui-install.sh --rollback`.
+  kept next to it as `anode-panel.db.backup-<date>`.
+- **Roll back to S-UI:** `bash anode-panel-install.sh --rollback`.
 
 | What | Where |
 |---|---|
-| Program | `/usr/local/f-ui/sui` |
-| Database | `/usr/local/f-ui/db/f-ui.db` |
-| Service | `f-ui.service` (`systemctl status f-ui`, `journalctl -u f-ui -f`) |
-| Menu | `f-ui` |
-| Installer state and MasterDnsVPN backup | `/etc/f-ui/` |
+| Program | `/usr/local/anode-panel/sui` |
+| Database | `/usr/local/anode-panel/db/anode-panel.db` |
+| Service | `anode-panel.service` (`systemctl status anode-panel`, `journalctl -u anode-panel -f`) |
+| Menu | `anode-panel` |
+| Installer state and MasterDnsVPN backup | `/etc/anode-panel/` |
 
 ---
 
@@ -388,22 +388,34 @@ DNS tunnels are much slower than the other protocols. Use them when the others a
 
 | Symptom | Fix |
 |---|---|
-| Saving a mieru inbound fails with `converting NULL to string` | Clients copied from S-UI have no mieru login yet. Fixed in current releases; on an older one run `/usr/local/f-ui/sui migrate && systemctl restart f-ui`. |
+| Saving a mieru inbound fails with `converting NULL to string` | Clients copied from S-UI have no mieru login yet. Fixed in current releases; on an older one run `/usr/local/anode-panel/sui migrate && systemctl restart anode-panel`. |
 | Hiddify: `initialize outbound/masterdns…: resolvers "auto" … needs smart_pool` | Fixed in current releases (the JSON subscription turns the pool on). Refresh the subscription in Hiddify. |
 | A DNS-tunnel inbound will not start | Something else holds port 53: `ss -lunp 'sport = :53'`. For MasterDnsVPN run `--masterdns-behind`; the installer frees systemd-resolved's stub itself. |
 | DNS tunnel connects but no traffic | Check the NS record with `dig NS c.example.com`, make sure the records are not proxied, and that TCP **and** UDP 53 are open. |
 | The panel's own update button finds nothing | Use the installer to update; releases may keep the same version number. |
 | Iran rules saved but not working | On **Rules**, check that both lists show a date. If not, press **Update lists now** and look at the error under it: the server must reach `raw.githubusercontent.com` or `cdn.jsdelivr.net`. |
-| TrustTunnel inbound will not save or start | It needs a TLS setting; choose one under **TLS** on the inbound. `journalctl -u f-ui -n 50` shows the reason if the certificate cannot be read. |
+| TrustTunnel inbound will not save or start | It needs a TLS setting; choose one under **TLS** on the inbound. `journalctl -u anode-panel -n 50` shows the reason if the certificate cannot be read. |
 | TrustTunnel app or Hiddify cannot connect | The certificate must be valid for the domain clients connect to (or turn on *insecure* in the TLS setting's client part for a self-signed one). For HTTP/3, UDP must be open on the port; switch **Listen on** to TCP if UDP is blocked. |
 | mieru: saving fails with `traffic pattern` | A value is out of range (nonce bytes 0–12, padding 0–255, pause 0–100 ms). Correct it or clear the field. |
 | Telegram proxy link does nothing | Open it on a device with Telegram installed. If Telegram shows the proxy as unavailable, check the port is open and the client is attached to the MTProto inbound; check the server's clock (fake TLS refuses clients whose time is far off). |
 
-Logs: `journalctl -u f-ui -n 100 --no-pager`.
+Logs: `journalctl -u anode-panel -n 100 --no-pager`.
 
 ---
 
 ## Changelog
+
+Every release updates both this file and [README.fa.md](README.fa.md); CI automatically enforces matching changelog entries and publishes them to the GitHub Release notes.
+
+### v1.7.1.3 (2026-12-27)
+
+Full rebrand from **F-UI** to **AnodE Panel** (`rahaanet2025/anode-panel`) with a new vector favicon & logo matching the [AnodE](https://github.com/rahaanet2025/anode) client app.
+
+- **New AnodE Panel favicon & brand artwork:** designed a crisp vector SVG icon matching the AnodE client app (deep navy rounded badge with cyan-to-violet glowing "A" monogram and warm gold-amber orbital swoosh), shipped as both `favicon.svg` and multi-resolution `favicon.ico` (16/32/48/64px) with cache-busting links in `index.html`, PWA icons (`192px` / `512px`), sidebar logo, and inline SVG on the client's subscription page.
+- **Complete rebrand to AnodE Panel:** renamed panel title, sidebar brand, client page header/footer, Linux systemd unit (`anode-panel.service`), install path (`/usr/local/anode-panel`), CLI menu (`/usr/bin/anode-panel`), release archives (`anode-panel-linux-{amd64,arm64}.tar.gz`), and installer (`anode-panel-install.sh`).
+- **Seamless takeover from both F-UI and S-UI:** `anode-panel-install.sh` automatically detects an existing `F-UI` (`/usr/local/f-ui`) or `S-UI` (`/usr/local/s-ui`) server, copies its database (plus cached Iran rule-sets and MasterDnsVPN state when migrating from F-UI), disables the old service without deleting it, and supports `--rollback` back to either one.
+- **AnodE companion client on the client's page:** added **AnodE** as the top recommended client across Android, Windows, macOS, and Linux alongside Hiddify, with an `AnodE / Hiddify` one-tap import button.
+- **Automated bilingual changelog CI:** added `scripts/changelog.py` and `.github/workflows/docs-check.yml` to enforce matching English & Persian changelog entries, strict RTL/LTR formatting, and automatic GitHub Release notes sync.
 
 ### v1.7.1.2 (2026-12-26)
 
@@ -483,17 +495,18 @@ Initial F-UI release, based on **S-UI v1.6.10**.
 
 ## For developers
 
-This repository holds only F-UI's own work. The full source is assembled from upstream at the commits
+This repository holds only AnodE Panel's own work. The full source is assembled from upstream at the commits
 pinned in [`UPSTREAM`](UPSTREAM):
 
 | Path | What |
 |---|---|
 | `UPSTREAM` | S-UI, S-UI frontend, hiddify-sing-box (Sudoku), Hiddify's sing-trusttunnel and CottenDNS commits, and the Inter and Vazirmatn font packages |
-| `fui/` | Files F-UI adds or replaces, at their place in the tree |
-| `patches/*.patch` | F-UI's edits to upstream files, applied in name order |
-| `i18n/en.block`, `i18n/fa.block` | F-UI's interface strings in English and Persian |
-| `scripts/assemble.sh` | Fetches upstream, renames S-UI to F-UI, copies `fui/`, applies the patches |
-| `scripts/ci.sh` | Assembles, tests and builds for linux amd64 and arm64 |
+| `fui/` | Files AnodE Panel adds or replaces, at their place in the tree |
+| `patches/*.patch` | AnodE Panel's edits to upstream files, applied in name order |
+| `i18n/en.block`, `i18n/fa.block` | AnodE Panel's interface strings in English and Persian |
+| `scripts/assemble.sh` | Fetches upstream, renames S-UI to AnodE Panel, copies `fui/`, applies the patches |
+| `scripts/ci.sh` | Verifies changelogs, assembles, tests and builds for linux amd64 and arm64 |
+| `scripts/changelog.py` | Enforces matching English/Persian changelogs & RTL tags and builds GitHub Release notes |
 
 ```bash
 scripts/assemble.sh      # full source in ./src
@@ -501,8 +514,8 @@ scripts/assemble.sh      # full source in ./src
 
 Every push to `main` (and to `dev`, which builds and tests without releasing) builds on GitHub Actions. The build log is published on the
 [`ci-logs`](../../tree/ci-logs) branch (`ci.log`, `STATUS`), and every successful build refreshes the
-release named after the version with `f-ui-linux-amd64.tar.gz`, `f-ui-linux-arm64.tar.gz`,
-`SHA256SUMS` and `f-ui-install.sh`.
+release named after the version with `anode-panel-linux-amd64.tar.gz`, `anode-panel-linux-arm64.tar.gz`,
+`SHA256SUMS` and `anode-panel-install.sh`.
 
 The Go module path stays `github.com/alireza0/s-ui`, so following S-UI means moving `SUI_COMMIT`
 and refreshing the patches. S-UI's original README is kept in the built source as `README.s-ui.md`.

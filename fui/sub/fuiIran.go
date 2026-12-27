@@ -281,11 +281,11 @@ func fuiIranHappRouting(mode string) string {
 		"FakeDNS":           "false",
 	}
 	if mode == fuiIranDirect {
-		profile["Name"] = "F-UI Iran direct"
+		profile["Name"] = "AnodE Panel Iran direct"
 		profile["DirectSites"] = []string{"geosite:ir"}
 		profile["DirectIp"] = []string{"geoip:private", "geoip:ir"}
 	} else {
-		profile["Name"] = "F-UI Iran blocked"
+		profile["Name"] = "AnodE Panel Iran blocked"
 		profile["BlockSites"] = []string{"geosite:ir"}
 		profile["BlockIp"] = []string{"geoip:ir"}
 	}

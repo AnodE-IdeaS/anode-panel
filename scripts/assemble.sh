@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Assemble the F-UI source tree: S-UI and its frontend at pinned commits,
-# Hiddify's Sudoku transport, TrustTunnel, CottenDNS, then F-UI's files and
-# patches.
+# Assemble the AnodE Panel source tree: S-UI and its frontend at pinned commits,
+# Hiddify's Sudoku transport, TrustTunnel, CottenDNS, then AnodE Panel's files
+# and patches.
 #
 #   scripts/assemble.sh [out-dir]      (default: ./src)
 #
-# F-UI keeps only its own work in this repository; everything else comes
+# AnodE Panel keeps only its own work in this repository; everything else comes
 # from upstream at the commits in UPSTREAM, so following S-UI is a matter of
 # moving SUI_COMMIT and refreshing patches/*.patch (applied in name order).
 set -euo pipefail
@@ -14,8 +14,8 @@ OUT=${1:-$ROOT/src}
 # shellcheck source=/dev/null
 . "$ROOT/UPSTREAM"
 # The GitHub repository releases and updates come from: the one being built
-# on GitHub Actions, or FUI_REPO=owner/name for a build elsewhere.
-FUI_REPO=${FUI_REPO:-${GITHUB_REPOSITORY:-OWNER/f-ui}}
+# on GitHub Actions, or ANODE_PANEL_REPO=owner/name for a build elsewhere.
+ANODE_PANEL_REPO=${ANODE_PANEL_REPO:-${FUI_REPO:-${GITHUB_REPOSITORY:-rahaanet2025/anode-panel}}}
 
 fetch() { # repo commit dir
   rm -rf "$3"; mkdir -p "$3"
@@ -48,9 +48,9 @@ grep -rl 'github.com/sagernet/sing-box/transport/sudoku' core/protocol/sudoku/tr
 cp "$WORK/hsb/protocol/sudoku/h_fallback.go" core/protocol/sudoku/fallback.go
 
 # --- TrustTunnel: Hiddify's sing-trusttunnel (GPL-3.0), built in as a package
-# like Sudoku's transport, so it uses the QUIC and HTTP/2 code F-UI already
-# carries and adds no modules. Its go.mod (newer QUIC) is not used: the two
-# QUIC calls it makes are written back to the API of the sing-box F-UI follows.
+# like Sudoku's transport, so it uses the QUIC and HTTP/2 code AnodE Panel
+# already carries and adds no modules. Its go.mod (newer QUIC) is not used: the
+# two QUIC calls it makes are written back to the API of the sing-box we follow.
 TT=core/protocol/trusttunnel/tt
 mkdir -p "$TT/tturl" "$TT/internal/http2client"
 for f in "$WORK"/tt/*.go; do case "$f" in *_test.go) ;; *) cp "$f" "$TT/" ;; esac; done
@@ -110,34 +110,35 @@ cp "$WORK/vazirmatn/package/files/vazirmatn-arabic-wght-normal.woff2" sub/fuiVaz
 cp "$WORK/vazirmatn/package/LICENSE" frontend/src/assets/Vazirmatn-LICENSE.txt
 rm -f frontend/src/assets/Vazirmatn-UI-NL-Regular.woff2
 
-# --- names: S-UI -> F-UI
-printf 'f-ui' > config/name
-printf '1.7.1.2' > config/version
-sed -i 's#C:\\\\Program Files\\\\s-ui\\\\db#C:\\\\Program Files\\\\f-ui\\\\db#; s#/usr/local/s-ui/db#/usr/local/f-ui/db#' config/config.go
-sed -i "s#https://api.github.com/repos/alireza0/s-ui/releases/latest#https://api.github.com/repos/$FUI_REPO/releases/latest#" service/update.go
-sed -i "s#https://github.com/alireza0/s-ui/releases/download/#https://github.com/$FUI_REPO/releases/download/#" service/upgrade.go
-sed -i 's#systemdUnit = "s-ui.service"#systemdUnit = "f-ui.service"#; s#archiveName := "s-ui-linux-" + arch + ".tar.gz"#archiveName := "f-ui-linux-" + arch + ".tar.gz"#; s#filepath.Join(stage, "s-ui.sh"), "/usr/bin/s-ui"#filepath.Join(stage, "f-ui.sh"), "/usr/bin/f-ui"#; s#unable to replace /usr/bin/s-ui#unable to replace /usr/bin/f-ui#; s#wanted := map\[string\]os.FileMode{"sui": 0755, "s-ui.sh": 0755#wanted := map[string]os.FileMode{"sui": 0755, "f-ui.sh": 0755#; s#if dir != "s-ui/" || !ok#if dir != "f-ui/" || !ok#; s#no s-ui/sui in the archive#no f-ui/sui in the archive#' service/upgrade.go
-sed -i '50,90{s#"s-ui/sui"#"f-ui/sui"#; s#"s-ui/s-ui.sh"#"f-ui/f-ui.sh"#; s#"s-ui/../../x"#"f-ui/../../x"#; s#"other/s-ui.sh"#"other/f-ui.sh"#; s#"s-ui/s-ui.service"#"f-ui/f-ui.service"#; s#filepath.Join(out, "s-ui.sh")#filepath.Join(out, "f-ui.sh")#; s#s-ui.sh = %q#f-ui.sh = %q#}' service/update_test.go
+# --- names: S-UI -> AnodE Panel (anode-panel)
+printf 'anode-panel' > config/name
+printf '1.7.1.3' > config/version
+sed -i 's#C:\\\\Program Files\\\\s-ui\\\\db#C:\\\\Program Files\\\\anode-panel\\\\db#; s#/usr/local/s-ui/db#/usr/local/anode-panel/db#' config/config.go
+sed -i "s#https://api.github.com/repos/alireza0/s-ui/releases/latest#https://api.github.com/repos/$ANODE_PANEL_REPO/releases/latest#" service/update.go
+sed -i "s#https://github.com/alireza0/s-ui/releases/download/#https://github.com/$ANODE_PANEL_REPO/releases/download/#" service/upgrade.go
+sed -i 's#systemdUnit = "s-ui.service"#systemdUnit = "anode-panel.service"#; s#archiveName := "s-ui-linux-" + arch + ".tar.gz"#archiveName := "anode-panel-linux-" + arch + ".tar.gz"#; s#filepath.Join(stage, "s-ui.sh"), "/usr/bin/s-ui"#filepath.Join(stage, "anode-panel.sh"), "/usr/bin/anode-panel"#; s#unable to replace /usr/bin/s-ui#unable to replace /usr/bin/anode-panel#; s#wanted := map\[string\]os.FileMode{"sui": 0755, "s-ui.sh": 0755#wanted := map[string]os.FileMode{"sui": 0755, "anode-panel.sh": 0755#; s#if dir != "s-ui/" || !ok#if dir != "anode-panel/" || !ok#; s#no s-ui/sui in the archive#no anode-panel/sui in the archive#' service/upgrade.go
+sed -i '50,90{s#"s-ui/sui"#"anode-panel/sui"#; s#"s-ui/s-ui.sh"#"anode-panel/anode-panel.sh"#; s#"s-ui/../../x"#"anode-panel/../../x"#; s#"other/s-ui.sh"#"other/anode-panel.sh"#; s#"s-ui/s-ui.service"#"anode-panel/anode-panel.service"#; s#filepath.Join(out, "s-ui.sh")#filepath.Join(out, "anode-panel.sh")#; s#s-ui.sh = %q#anode-panel.sh = %q#}' service/update_test.go
 for f in s-ui.sh s-ui.service install.sh; do
-  sed -e "s#alireza0/s-ui#$FUI_REPO#g" -e 's#s-ui#f-ui#g' -e 's#S-UI#F-UI#g' -e 's#\bSUI\b#FUI#g' "$f" > "${f/s-ui/f-ui}.new"
+  sed -e "s#alireza0/s-ui#$ANODE_PANEL_REPO#g" -e 's#s-ui#anode-panel#g' -e 's#S-UI#AnodE Panel#g' -e 's#\bSUI\b#ANODE#g' "$f" > "${f/s-ui/anode-panel}.new"
 done
 rm s-ui.sh s-ui.service
-mv f-ui.sh.new f-ui.sh; mv f-ui.service.new f-ui.service; mv install.sh.new install.sh
-chmod 755 f-ui.sh install.sh
+mv anode-panel.sh.new anode-panel.sh; mv anode-panel.service.new anode-panel.service; mv install.sh.new install.sh
+chmod 755 anode-panel.sh install.sh
 mv README.md README.s-ui.md
-sed -i 's#"S-UI Panel\\t"#"F-UI Panel\\t"#' cmd/cmd.go
-sed -i 's#^frontend/$#frontend/node_modules/\nfrontend/dist/\nf-ui/#; s#^s-ui-windows/#f-ui-windows/#' .gitignore
+sed -i 's#"S-UI Panel\\t"#"AnodE Panel\\t"#' cmd/cmd.go
+sed -i 's#^frontend/$#frontend/node_modules/\nfrontend/dist/\nanode-panel/#; s#^s-ui-windows/#anode-panel-windows/#' .gitignore
 for f in frontend/src/App.vue frontend/src/components/Main.vue frontend/src/layouts/modals/Update.vue frontend/src/locales/*.ts \
          frontend/index.html frontend/src/layouts/default/Drawer.vue frontend/public/assets/manifest.webmanifest; do
-  sed -i -e 's/S-UI/F-UI/g' -e 's/\bs-ui\b/f-ui/g' "$f"
+  sed -i -e 's/S-UI/AnodE Panel/g' -e 's/\bs-ui\b/anode-panel/g' "$f"
 done
-sed -i 's#"theme_color": "[^"]*"#"theme_color": "\#4C7A8C"#; s#"background_color": "[^"]*"#"background_color": "\#F1F2EF"#' frontend/public/assets/manifest.webmanifest
+sed -i 's#"theme_color": "[^"]*"#"theme_color": "\#141B29"#; s#"background_color": "[^"]*"#"background_color": "\#F1F2EF"#' frontend/public/assets/manifest.webmanifest
+sed -i 's#<link rel="icon" href="assets/favicon.ico" />#<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=anode" />\n  <link rel="icon" href="assets/favicon.ico?v=anode" sizes="any" />#; s#<meta name="theme-color" content="[^"]*" />#<meta name="theme-color" content="\#141B29" />#' frontend/index.html
 for f in Inbounds Outbounds Endpoints Services Tls Admins Dns Rules; do
   sed -i 's/^\(\s*\)lg="2"$/\1lg="3"\n\1xl="2"/; s/rounded="xl"/rounded="lg"/' "frontend/src/views/$f.vue"
 done
 sed -i 's/:width="reloadItems.length>0 ? 100 : 200"/:width="reloadItems.length>0 ? 56 : 96"/' frontend/src/components/Main.vue
 
-# --- F-UI's strings, appended to the English and Persian locales
+# --- AnodE Panel's strings, appended to the English and Persian locales
 for lang in en fa; do
   python3 - "frontend/src/locales/$lang.ts" "$ROOT/i18n/$lang.block" <<'PY'
 import sys
@@ -151,27 +152,28 @@ open(path, 'w').write(s + '\n' + block.rstrip('\n') + '\n}\n')
 PY
 done
 
-# --- F-UI's own files, then its edits to upstream files
+# --- AnodE Panel's own files, then its edits to upstream files
 cp -a "$ROOT/fui/." .
 cp "$ROOT/README.md" "$ROOT/README.fa.md" .
 for p in "$ROOT"/patches/*.patch; do
   patch -p1 -l --no-backup-if-mismatch -s < "$p"
 done
 cp "$ROOT/.github/workflows/build.yml" .github/workflows/build.yml 2>/dev/null || true
-sed -i "s#__FUI_REPO__#$FUI_REPO#" f-ui-install.sh
-chmod 755 f-ui-install.sh
+sed -i "s#__ANODE_PANEL_REPO__#$ANODE_PANEL_REPO#" anode-panel-install.sh
+chmod 755 anode-panel-install.sh
 
-# --- icons from the logo
+# --- icons & favicon from the AnodE Panel vector logo
+cp frontend/src/assets/logo.svg frontend/public/assets/favicon.svg
 if command -v rsvg-convert >/dev/null; then
   for s in 192 512; do rsvg-convert -w $s -h $s frontend/src/assets/logo.svg -o frontend/public/assets/icon-$s.png; done
   rsvg-convert -w 128 -h 128 frontend/src/assets/logo.svg -o frontend/src/assets/logo.png
   if command -v convert >/dev/null; then
-    for s in 16 32 64; do rsvg-convert -w $s -h $s frontend/src/assets/logo.svg -o "$WORK/l$s.png"; done
-    convert "$WORK/l16.png" "$WORK/l32.png" "$WORK/l64.png" frontend/public/assets/favicon.ico
+    for s in 16 32 48 64; do rsvg-convert -w $s -h $s frontend/src/assets/logo.svg -o "$WORK/l$s.png"; done
+    convert "$WORK/l16.png" "$WORK/l32.png" "$WORK/l48.png" "$WORK/l64.png" frontend/public/assets/favicon.ico
   fi
 fi
 
 if command -v gofmt >/dev/null; then
   gofmt -w core/register.go core/protocol util cmd/migration service sub
 fi
-echo "assembled F-UI in $OUT"
+echo "assembled AnodE Panel in $OUT"

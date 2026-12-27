@@ -307,7 +307,7 @@ func (s *SubHandler) fuiPageData(c *gin.Context, client *model.Client) (*fuiPage
 			JSON:  fuiPageLink{URL: jsonURL, QR: fuiQR(jsonURL), Kind: "json"},
 			Clash: fuiPageLink{URL: clashURL, QR: fuiQR(clashURL), Kind: "clash"},
 			Imports: []fuiPageImport{
-				{"Hiddify", template.URL("hiddify://import/" + jsonURL + "#" + name)},
+				{"AnodE / Hiddify", template.URL("hiddify://import/" + jsonURL + "#" + name)},
 				{"Happ", template.URL("happ://add/" + happURL)},
 				{"v2rayNG", template.URL("v2rayng://install-config?url=" + url.QueryEscape(main) + "&name=" + name)},
 				{"Streisand", template.URL("streisand://import/" + main + "#" + name)},

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>{{.Title}}</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234C7A8C'/%3E%3Cpath d='M22 15h22M22 15v34M22 31h17' fill='none' stroke='%23fff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E293B'/%3E%3Cstop offset='100%25' stop-color='%230C121E'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='12' y1='52' x2='52' y2='52' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2322D3EE'/%3E%3Cstop offset='50%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='12' y1='32' x2='54' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F59E0B'/%3E%3Cstop offset='55%25' stop-color='%23FDE047'/%3E%3Cstop offset='100%25' stop-color='%23C084FC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M14 51L29.2 13.8C30.4 10.8 33.6 10.8 34.8 13.8L50 51' fill='none' stroke='url(%23a)' stroke-width='7.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14.5 51C24.5 46 34.5 36.5 54 24.5' fill='none' stroke='url(%23r)' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M13 36.5C9.5 30 16.5 25.5 26 30.5C32.5 34 38 39 45.5 36' fill='none' stroke='url(%23r)' stroke-width='4.8' stroke-linecap='round'/%3E%3Ccircle cx='33.2' cy='36.2' r='2.8' fill='%23FEF9C3'/%3E%3C/svg%3E">
 <script>
 try {
   var l = localStorage.getItem('fui-lang'); if (l === 'fa' || l === 'en') { document.documentElement.dataset.lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr' }
@@ -129,8 +129,20 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
 <body>
 <div class="wrap">
 <header>
-  <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#4C7A8C"/><path d="M22 15h22M22 15v34M22 31h17" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="brand">F-UI<small>{{t "title"}}</small></div>
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="ap-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0C121E"/></linearGradient>
+      <linearGradient id="ap-a" x1="12" y1="52" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#22D3EE"/><stop offset="45%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#A855F7"/></linearGradient>
+      <linearGradient id="ap-r1" x1="11" y1="30" x2="48" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F59E0B"/><stop offset="55%" stop-color="#FDE047"/><stop offset="100%" stop-color="#FB923C"/></linearGradient>
+      <linearGradient id="ap-r2" x1="15" y1="51" x2="55" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38BDF8"/><stop offset="35%" stop-color="#F59E0B"/><stop offset="65%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#C084FC"/></linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="16" fill="url(#ap-bg)"/>
+    <path d="M14 51 L29.2 13.8 C30.4 10.8 33.6 10.8 34.8 13.8 L50 51" fill="none" stroke="url(#ap-a)" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.5 51 C24.5 46 34.5 36.5 54 24.5" fill="none" stroke="url(#ap-r2)" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M13 36.5 C9.5 30 16.5 25.5 26 30.5 C32.5 34 38 39 45.5 36" fill="none" stroke="url(#ap-r1)" stroke-width="4.8" stroke-linecap="round"/>
+    <circle cx="33.2" cy="36.2" r="2.8" fill="#FEF9C3"/>
+  </svg>
+  <div class="brand">AnodE Panel<small>{{t "title"}}</small></div>
   <div class="sp"></div>
   <button type="button" id="lang">{{t "lang"}}</button>
 </header>
@@ -188,7 +200,7 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
   <h2>{{t "add"}}</h2>
   <p class="help">{{t "addHelp"}}</p>
   <div class="apps-row">
-    {{range .Imports}}<a class="btn{{if eq .App "Hiddify"}} primary{{end}}" href="{{.Link}}">{{.App}}</a>{{end}}
+    {{range .Imports}}<a class="btn{{if or (eq .App "AnodE / Hiddify") (eq .App "Hiddify")}} primary{{end}}" href="{{.Link}}">{{.App}}</a>{{end}}
   </div>
 </section>
 
@@ -213,8 +225,14 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
 
   <div class="ospane" data-os="android">
     <div class="app">
-      <div class="head"><b>Hiddify</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
-        <a class="btn primary" href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener noreferrer">Google Play</a>
+      <div class="head"><b>AnodE</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
+        <a class="btn primary" href="https://github.com/rahaanet2025/anode/releases/latest" target="_blank" rel="noopener noreferrer">APK</a></div>
+      <div class="protos">{{t "allProtos"}}</div>
+      <ol><li>{{t "hiddify1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
+    </div>
+    <div class="app">
+      <div class="head"><b>Hiddify</b><span class="sp"></span>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener noreferrer">Google Play</a>
         <a class="btn" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">APK</a></div>
       <div class="protos">{{t "allProtos"}}</div>
       <ol><li>{{t "hiddify1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
@@ -256,8 +274,14 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
 
   <div class="ospane" data-os="windows">
     <div class="app">
-      <div class="head"><b>Hiddify</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
-        <a class="btn primary" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">{{t "get"}}</a></div>
+      <div class="head"><b>AnodE</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
+        <a class="btn primary" href="https://github.com/rahaanet2025/anode/releases/latest" target="_blank" rel="noopener noreferrer">{{t "get"}}</a></div>
+      <div class="protos">{{t "allProtos"}}</div>
+      <ol><li>{{t "hdesk1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
+    </div>
+    <div class="app">
+      <div class="head"><b>Hiddify</b><span class="sp"></span>
+        <a class="btn" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">{{t "get"}}</a></div>
       <div class="protos">{{t "allProtos"}}</div>
       <ol><li>{{t "hdesk1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
     </div>
@@ -277,8 +301,14 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
 
   <div class="ospane" data-os="macos">
     <div class="app">
-      <div class="head"><b>Hiddify</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
-        <a class="btn primary" href="https://apps.apple.com/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener noreferrer">App Store</a>
+      <div class="head"><b>AnodE</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
+        <a class="btn primary" href="https://github.com/rahaanet2025/anode/releases/latest" target="_blank" rel="noopener noreferrer">DMG</a></div>
+      <div class="protos">{{t "allProtos"}}</div>
+      <ol><li>{{t "hdesk1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
+    </div>
+    <div class="app">
+      <div class="head"><b>Hiddify</b><span class="sp"></span>
+        <a class="btn" href="https://apps.apple.com/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener noreferrer">App Store</a>
         <a class="btn" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">DMG</a></div>
       <div class="protos">{{t "allProtos"}}</div>
       <ol><li>{{t "hdesk1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
@@ -299,8 +329,14 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
 
   <div class="ospane" data-os="linux">
     <div class="app">
-      <div class="head"><b>Hiddify</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
-        <a class="btn primary" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">AppImage</a></div>
+      <div class="head"><b>AnodE</b><span class="tag">{{t "recommended"}}</span><span class="sp"></span>
+        <a class="btn primary" href="https://github.com/rahaanet2025/anode/releases/latest" target="_blank" rel="noopener noreferrer">AppImage / deb</a></div>
+      <div class="protos">{{t "allProtos"}}</div>
+      <ol><li>{{t "hdesk1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
+    </div>
+    <div class="app">
+      <div class="head"><b>Hiddify</b><span class="sp"></span>
+        <a class="btn" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">AppImage</a></div>
       <div class="protos">{{t "allProtos"}}</div>
       <ol><li>{{t "hdesk1"}}</li><li>{{t "hiddify2"}}</li><li>{{t "hiddify3"}}</li></ol>
     </div>
@@ -354,7 +390,7 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
 {{end}}
 {{end}}
 
-<footer>{{t "footer"}}<br>F-UI</footer>
+<footer>{{t "footer"}}<br>AnodE Panel</footer>
 </div>
 <div class="toast" id="toast">{{t "copied"}}</div>
 
