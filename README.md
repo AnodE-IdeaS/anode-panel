@@ -30,7 +30,7 @@ AnodE Panel exists because of other people's work. Thank you to:
 
 | Project | Author | What AnodE Panel uses | Licence |
 |---|---|---|---|
-| [S-UI](https://github.com/alireza0/s-ui) and [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | The whole panel: backend, database, subscriptions, interface. AnodE Panel is S-UI 1.7.1 with additions. | GPL-3.0 |
+| [S-UI](https://github.com/alireza0/s-ui) and [s-ui-frontend](https://github.com/alireza0/s-ui-frontend) | **alireza0** | The whole panel: backend, database, subscriptions, interface. AnodE Panel is S-UI 1.7.2 with additions. | GPL-3.0 |
 | [sing-box](https://github.com/SagerNet/sing-box) | SagerNet | The proxy core inside the panel | GPL-3.0 |
 | [hiddify-sing-box](https://github.com/hiddify/hiddify-sing-box), [Hiddify app](https://github.com/hiddify/hiddify-app), [ray2sing](https://github.com/hiddify/ray2sing) | Hiddify | The Sudoku implementation and the TrustTunnel inbound (the same code the Hiddify app runs), and the link formats AnodE Panel writes | GPL-3.0 |
 | [mieru](https://github.com/enfein/mieru) | enfein | The mieru server | GPL-3.0 |
@@ -172,7 +172,7 @@ The installer uses an archive placed next to it instead of downloading one.
 | `bash anode-panel-install.sh --masterdns-behind` | Move MasterDnsVPN from port 53 to `127.0.0.1:5300` |
 | `bash anode-panel-install.sh --rollback` | Stop AnodE Panel, start S-UI again, put MasterDnsVPN back on port 53 |
 | `bash anode-panel-install.sh --uninstall` | Remove AnodE Panel (S-UI and its database are left alone) |
-| `bash anode-panel-install.sh --version=v1.7.1.2` | Install a specific release |
+| `bash anode-panel-install.sh --version=v1.7.2.0` | Install a specific release |
 
 ---
 
@@ -406,6 +406,21 @@ Logs: `journalctl -u anode-panel -n 100 --no-pager`.
 ## Changelog
 
 Every release updates both this file and [README.fa.md](README.fa.md); CI automatically enforces matching changelog entries and publishes them to the GitHub Release notes.
+
+### v1.7.2.0 (2026-12-29)
+
+Synced to upstream **S-UI v1.7.2** (`s-ui` + `s-ui-frontend`) and **sing-box v1.14.12**, updated Sudoku's transport with upstream multiplex stability & memory-cap fixes, and refreshed bundled fonts (TrustTunnel `5ee19eb`, CottenDNS `ac8e86e`, mieru `v3.41.0`, Soar `v0.2.6`, Telegram proxy `mtg v2.3.0`, and `gobwas/ws v1.6.1` are already at their latest stable versions).
+
+**Upstream S-UI v1.7.2:**
+- **Core & dependencies:** upgraded `sing-box` to **v1.14.12** (`sing-quic v0.7.2`) and updated Go and frontend dependencies.
+- **Security:** stripped Hysteria2 directory file-serving masquerades when restoring a backup database so a crafted backup cannot expose host files (re-configure manually after restore if needed).
+- **Bug fixes:** dropped `max_hop_interval` on Hysteria2 realm outbounds and skipped empty `ports` entries in Clash subscriptions.
+- **Frontend improvements:** added missing `sing-box 1.14` options across forms plus a built-in **JSON editor** on modals, moved optional fields into compact **Options menus**, added a standalone **Tailscale** exit-node switch and options, moved Routing and DNS save buttons directly beneath the settings they save, and fixed missing/incorrect translations (including Persian).
+
+**AnodE Panel protocol & asset updates:**
+- **Sudoku (`hiddify-sing-box` `c44e968` → `aa7388a`, commit `565ca06c`):** bundled Hiddify's bounded `recvqueue` package so multiplexed Sudoku connections cap queued unread data at 4 MB per stream (8 MB per tunnel) and evict stalled streams after 5 seconds instead of hanging other streams or leaking unbounded memory; enforced real read/write deadlines on queued streams, made split HTTP-mask session close non-blocking on dead networks, added a 1-second write deadline on WebSocket close frames, and fixed a nil-connection crash on failed WebSocket REALITY TLS handshakes.
+- **Bundled variable fonts:** updated **Inter** (`6.0.0` → `6.0.1`) and **Vazirmatn** (`6.0.0` → `6.0.1`).
+- **Installer:** updated `anode-panel-install.sh` to recognize S-UI up to `1.7.2` for seamless takeover.
 
 ### v1.7.1.3 (2026-12-27)
 

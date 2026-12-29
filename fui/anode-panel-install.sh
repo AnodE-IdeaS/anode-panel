@@ -181,8 +181,8 @@ install_panel() {
       echo "  Its database is copied, so the panel address, login, inbounds, clients and"
       echo "  subscription links stay the same. S-UI is stopped and disabled, not deleted:"
       echo "  ${c_b}bash anode-panel-install.sh --rollback${c_0} brings it back."
-      if [[ -n "$suiver" ]] && newer_than "$suiver" "1.7.1" && [[ $FORCE == 0 ]]; then
-        die "S-UI $suiver is newer than AnodE Panel's base (1.7.1); its database may not match. Re-run with --force to go ahead anyway."
+      if [[ -n "$suiver" ]] && newer_than "$suiver" "1.7.2" && [[ $FORCE == 0 ]]; then
+        die "S-UI $suiver is newer than AnodE Panel's base (1.7.2); its database may not match. Re-run with --force to go ahead anyway."
       fi
       ask "Take over S-UI now?" || die "stopped"
     fi

@@ -39,12 +39,15 @@ cd "$OUT"
 rm -rf frontend .gitmodules .github/workflows/docker.yml .github/workflows/release.yml .github/workflows/test.yml
 mv "$WORK/frontend" frontend
 
-# --- Sudoku: Hiddify's transport and inbound fallback (GPL-3.0)
-mkdir -p core/protocol/sudoku
+# --- Sudoku: Hiddify's transport, bounded recvqueue, and inbound fallback (GPL-3.0)
+mkdir -p core/protocol/sudoku/internal/recvqueue
 cp -r "$WORK/hsb/transport/sudoku" core/protocol/sudoku/transport
+cp "$WORK/hsb/transport/internal/recvqueue/h_queue.go" core/protocol/sudoku/internal/recvqueue/h_queue.go
 find core/protocol/sudoku/transport -name '*_test.go' -delete
 grep -rl 'github.com/sagernet/sing-box/transport/sudoku' core/protocol/sudoku/transport \
   | xargs sed -i 's#github.com/sagernet/sing-box/transport/sudoku#github.com/alireza0/s-ui/core/protocol/sudoku/transport#g'
+{ grep -rl 'github.com/sagernet/sing-box/transport/internal/recvqueue' core/protocol/sudoku/transport || true; } \
+  | xargs -r sed -i 's#github.com/sagernet/sing-box/transport/internal/recvqueue#github.com/alireza0/s-ui/core/protocol/sudoku/internal/recvqueue#g'
 cp "$WORK/hsb/protocol/sudoku/h_fallback.go" core/protocol/sudoku/fallback.go
 
 # --- TrustTunnel: Hiddify's sing-trusttunnel (GPL-3.0), built in as a package
@@ -112,7 +115,7 @@ rm -f frontend/src/assets/Vazirmatn-UI-NL-Regular.woff2
 
 # --- names: S-UI -> AnodE Panel (anode-panel)
 printf 'anode-panel' > config/name
-printf '1.7.1.3' > config/version
+printf '1.7.2.0' > config/version
 sed -i 's#C:\\\\Program Files\\\\s-ui\\\\db#C:\\\\Program Files\\\\anode-panel\\\\db#; s#/usr/local/s-ui/db#/usr/local/anode-panel/db#' config/config.go
 sed -i "s#https://api.github.com/repos/alireza0/s-ui/releases/latest#https://api.github.com/repos/$ANODE_PANEL_REPO/releases/latest#" service/update.go
 sed -i "s#https://github.com/alireza0/s-ui/releases/download/#https://github.com/$ANODE_PANEL_REPO/releases/download/#" service/upgrade.go
