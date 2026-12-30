@@ -7,7 +7,6 @@ package paqet
 
 import (
 	"context"
-	"net"
 	"sync"
 
 	"github.com/alireza0/s-ui/core/protocol/gfk/upstream/firewall"
