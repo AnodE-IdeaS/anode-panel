@@ -237,12 +237,13 @@ func (h *Inbound) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 		return E.Cause(err, "gfk: open raw-TCP carrier")
 	}
 
+	kcpCfg, _ := h.cfg.EffectiveKCP()
 	lis, err := transport.Listen(car, transport.Params{
 		Transport:        h.cfg.Transport,
 		Key:              h.cfg.Auth.Key,
 		MTU:              h.cfg.TransportMTU(),
 		KeepAliveSeconds: h.cfg.Client.KeepAliveSeconds,
-		KCP:              h.cfg.EffectiveKCP(),
+		KCP:              kcpCfg,
 		QUIC:             h.cfg.QUIC,
 	})
 	if err != nil {

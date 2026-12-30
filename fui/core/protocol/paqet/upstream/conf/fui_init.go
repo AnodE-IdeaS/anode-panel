@@ -21,7 +21,7 @@ type ServerParams struct {
 func BuildServerConf(p ServerParams) (*Conf, error) {
 	c := &Conf{
 		Role: "server",
-		Log:  Log{Level: "none"},
+		Log:  Log{Level_: "none"},
 		Listen: Server{
 			Addr_: fmt.Sprintf(":%d", p.Port),
 		},
