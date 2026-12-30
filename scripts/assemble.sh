@@ -32,6 +32,8 @@ fetch "$FRONTEND_REPO" "$FRONTEND_COMMIT" "$WORK/frontend"
 fetch "$HSB_REPO" "$HSB_COMMIT" "$WORK/hsb"
 fetch "$COTTEN_REPO" "$COTTEN_COMMIT" "$WORK/cotten"
 fetch "$TT_REPO" "$TT_COMMIT" "$WORK/tt"
+fetch "$GFK_REPO" "$GFK_COMMIT" "$WORK/gfk"
+fetch "$PAQET_REPO" "$PAQET_COMMIT" "$WORK/paqet"
 
 rm -rf "$OUT"
 mv "$WORK/s-ui" "$OUT"
@@ -74,6 +76,35 @@ mkdir -p third_party
 cp -a "$WORK/cotten" third_party/cottendns
 rm -rf third_party/cottendns/assets third_party/cottendns/docs/*.png third_party/cottendns/go.sum
 echo "$COTTEN_COMMIT" > third_party/cottendns/UPSTREAM_COMMIT
+
+# --- GFW-Resist Raw-TCP (gfk, GPL-3.0): pure-Go Linux carrier, firewall, transport, tunnel
+GFK=core/protocol/gfk/upstream
+mkdir -p "$GFK"
+for pkg in carrier config firewall logx transport tunnel; do
+  cp -r "$WORK/gfk/go implementation/internal/$pkg" "$GFK/$pkg"
+done
+find "$GFK" \( -name '*_test.go' -o -name '*_windows.go' \) -delete
+cp "$WORK/gfk/LICENSE" "$GFK/LICENSE"
+echo "$GFK_COMMIT" > "$GFK/UPSTREAM_COMMIT"
+{ grep -rl 'github.com/GFW-knocker/gfw_resist_tcp_proxy/internal/' "$GFK" || true; } \
+  | xargs -r sed -i 's#github.com/GFW-knocker/gfw_resist_tcp_proxy/internal/#github.com/alireza0/s-ui/core/protocol/gfk/upstream/#g'
+# Reuse sing-box's sagernet/quic-go instead of pulling a second quic-go stack into the binary
+{ grep -rl 'github.com/quic-go/quic-go' "$GFK" || true; } \
+  | xargs -r sed -i 's#github.com/quic-go/quic-go#github.com/sagernet/quic-go#g'
+
+# --- Paqet (MIT): raw-TCP KCP server, wired to pure-Go Linux AF_PACKET socket (zero libpcap CGo)
+PAQ=core/protocol/paqet/upstream
+mkdir -p "$PAQ"
+for pkg in conf datagram flog pkg protocol server socket tnet; do
+  cp -r "$WORK/paqet/internal/$pkg" "$PAQ/$pkg"
+done
+find "$PAQ" \( -name '*_test.go' -o -name '*_windows.go' \) -delete
+# Replaced by pure-Go AF_PACKET socket files in fui/core/protocol/paqet/upstream/socket/
+rm -f "$PAQ/socket/handle.go" "$PAQ/socket/handle_other.go" "$PAQ/socket/recv_handle.go" "$PAQ/socket/send_handle.go" "$PAQ/socket/socket.go"
+cp "$WORK/paqet/LICENSE" "$PAQ/LICENSE"
+echo "$PAQET_COMMIT" > "$PAQ/UPSTREAM_COMMIT"
+{ grep -rl 'paqet/internal/' "$PAQ" || true; } \
+  | xargs -r sed -i 's#paqet/internal/#github.com/alireza0/s-ui/core/protocol/paqet/upstream/#g'
 python3 - third_party/cottendns/go.mod <<'PY'
 import sys
 p = sys.argv[1]
@@ -115,7 +146,7 @@ rm -f frontend/src/assets/Vazirmatn-UI-NL-Regular.woff2
 
 # --- names: S-UI -> AnodE Panel (anode-panel)
 printf 'anode-panel' > config/name
-printf '1.7.2.0' > config/version
+printf '1.7.2.1' > config/version
 sed -i 's#C:\\\\Program Files\\\\s-ui\\\\db#C:\\\\Program Files\\\\anode-panel\\\\db#; s#/usr/local/s-ui/db#/usr/local/anode-panel/db#' config/config.go
 sed -i "s#https://api.github.com/repos/alireza0/s-ui/releases/latest#https://api.github.com/repos/$ANODE_PANEL_REPO/releases/latest#" service/update.go
 sed -i "s#https://github.com/alireza0/s-ui/releases/download/#https://github.com/$ANODE_PANEL_REPO/releases/download/#" service/upgrade.go

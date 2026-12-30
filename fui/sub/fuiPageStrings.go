@@ -79,5 +79,12 @@ var fuiStrings = map[string][2]string{
 	"telegramHelp": {"تلگرام را بدون فیلترشکن و مستقیم با این پروکسی باز کنید. روی گوشی یا کامپیوتری که تلگرام دارد، «باز کردن در تلگرام» را بزنید و بعد «اتصال پروکسی» را.", "Use Telegram through this proxy without a VPN. On the device with Telegram, tap “Open in Telegram”, then “Connect proxy”."},
 	"openTelegram": {"باز کردن در تلگرام", "Open in Telegram"},
 	"telegramQR":   {"با دوربین گوشی اسکن کنید تا در تلگرام باز شود.", "Scan it with your phone's camera to open it in Telegram."},
+	"serverless":       {"حالت بدون سرور و نجات اتصال (Serverless)", "Serverless & Rescue Mode"},
+	"serverlessHelp":   {"اگر دامنه یا کانفیگ‌های پنل با DPI مسدود شدند، از حالت «رله بدون سرور» برای رسیدن به سرور استفاده کنید، یا از «اینترنت آزاد بدون سرور» مستقیم و بدون نیاز به سرور وصل شوید.", "If the panel domain or inbounds are blocked by DPI, use Serverless Relay to reach your server, or connect directly to the free internet with Direct Serverless (no VPS needed)."},
+	"serverlessRelay":  {"اتصال به سرور از مسیر Serverless", "Reach Panel Inbounds via Serverless"},
+	"serverlessRelayH": {"همه‌ی کانفیگ‌های شما با تکه‌تکه‌سازی TLS (و کانفیگ اضطراری مستقیم) تا از سد DPI به سرور برسند.", "All your inbounds wrapped with native TLS fragmentation (+ Direct Serverless fallback) to reach the server past DPI."},
+	"serverlessDirect": {"اینترنت آزاد بدون سرور (Serverless Direct)", "Direct Serverless → Free Internet"},
+	"serverlessDirectH":{"اتصال مستقیم به اینترنت آزاد بدون سرور (فقط با تکه‌تکه‌سازی TLS و DoH پاک).", "Direct access to the free internet without any VPS (native TLS fragmentation + clean DoH)."},
+	"openAnode":        {"افزودن به AnodE", "Open in AnodE"},
 	"footer":       {"این صفحه فقط مال شماست؛ لینکش را به کسی ندهید.", "This page is yours alone; do not share its link."},
 }

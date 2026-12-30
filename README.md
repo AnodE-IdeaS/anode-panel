@@ -37,6 +37,8 @@ AnodE Panel exists because of other people's work. Thank you to:
 | [sing-trusttunnel](https://github.com/xchacha20-poly1305/sing-trusttunnel) ([Hiddify's branch](https://github.com/hiddify/sing-trusttunnel)) | xchacha20-poly1305, Hiddify | The TrustTunnel server (built in from source); the protocol is [TrustTunnel](https://github.com/TrustTunnel/TrustTunnel)'s | GPL-3.0 |
 | [CottenDNS](https://github.com/WhiteDNS/CottenDNS) | WhiteDNS | The CottenDNS server (included in `third_party/cottendns`) | MIT |
 | [Soar](https://github.com/getlantern/soar) | Lantern | The Soar server | Apache-2.0 |
+| [gfw_resist_tcp_proxy](https://github.com/GFW-knocker/gfw_resist_tcp_proxy) | GFW-Knocker | The `gfk` raw-TCP (TCP-violation) tunnel server (`go implementation`, pure Go, reusing `sagernet/quic-go`) | GPL-3.0 |
+| [paqet](https://github.com/hanselime/paqet) | hanselime | The `paqet` raw-TCP KCP server, adapted with a zero-CGo Linux `AF_PACKET` + kernel BPF socket backend | MIT |
 | [mtg](https://github.com/9seconds/mtg) | 9seconds | The Telegram proxy (MTProto with fake TLS) | MIT |
 | [Iran-sing-box-rules](https://github.com/Chocolate4U/Iran-sing-box-rules), [Iran-clash-rules](https://github.com/Chocolate4U/Iran-clash-rules), [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) | Chocolate4U | The lists of Iranian domains and IP ranges, downloaded daily (not included in AnodE Panel) | GPL-3.0 |
 | [go-qrcode](https://github.com/skip2/go-qrcode) | skip2 | QR codes on the client's page | MIT |
@@ -62,6 +64,8 @@ here, not to them.
 | **TrustTunnel** | TCP and UDP carried inside ordinary HTTPS requests (HTTP/2 over TCP or HTTP/3 over QUIC) to your own domain | On the wire it is a browser-like HTTPS session to your site, with no proxy protocol inside TLS to spot. Without a login a visitor gets an ordinary refusal. Every client gets its own login, so traffic is counted per client. | Yes (a certificate for a domain pointing at the server) | `tt://` link (TrustTunnel apps); JSON subscription (Hiddify) |
 | **CottenDNS** | A DNS tunnel: traffic travels inside DNS queries through public resolvers | Works when almost everything except DNS is blocked. Speaks the MasterDnsVPN protocol, so the Hiddify app's `masterdns` client connects to it. AES-256-GCM, up to 8 tunnel domains. | Yes (a delegated subdomain) | `masterdns://` link |
 | **Soar** | A DNS tunnel with a pinned Ed25519 server key | Same use as CottenDNS; clients verify the server's key, and the app can find working resolvers in your country itself. | Yes (a delegated subdomain) | `soar://` link |
+| **GFW-Resist Raw-TCP (`gfk`)** | Raw-TCP (TCP-violation) tunnel over KCP or QUIC with automatic `iptables` `NOTRACK` & `RST` suppression | Bypasses stateful TCP DPI firewalls and resets without TLS handshakes; routes SOCKS5 through sing-box and forwards local ports (`127.0.0.1`) for per-user accounting. Reuses `sagernet/quic-go` (zero duplicate QUIC stack). | No | Copyable client YAML from panel form |
+| **Paqet Raw-TCP (`paqet`)** | Raw-TCP KCP tunnel with XChaCha20-Poly1305 encryption in 100% pure Go (zero `libpcap` CGo) | Uses a Linux `AF_PACKET` socket with a **16-instruction kernel BPF filter (`SO_ATTACH_FILTER`)** so the kernel drops unrelated NIC traffic before Go wakes up; auto-detects NIC, IP, and gateway MAC and manages `iptables` automatically. | No | Copyable Iran-relay / client YAML from panel form |
 | **Telegram proxy** | MTProto with fake TLS, served by mtg inside the core | Telegram works without any VPN app: the link opens in Telegram itself. The connection looks like HTTPS to a website you choose; anyone without a valid secret (a browser, a scanner, a censor's probe) is handed to that real website. TLS record sizes and traffic timing imitate a real web server, and replayed handshakes are refused. Every client gets its own secret, so traffic is counted per client. | Recommended (your own, pointing at the server) | `https://t.me/proxy` link, opened in Telegram |
 
 ### Light on the server
@@ -406,6 +410,18 @@ Logs: `journalctl -u anode-panel -n 100 --no-pager`.
 ## Changelog
 
 Every release updates both this file and [README.fa.md](README.fa.md); CI automatically enforces matching changelog entries and publishes them to the GitHub Release notes.
+
+### v1.7.2.1 (2026-12-30)
+
+Added two high-speed, zero-CGo raw-TCP tunnel protocols (**GFW-Resist Raw-TCP `gfk`** and **Paqet Raw-TCP KCP `paqet`**) plus **Serverless & Rescue Mode** on subscriptions and client pages — engineered for maximum speed and minimal server resource usage.
+
+- **GFW-Resist Raw-TCP (`gfk`) inbound:** vendored `GFW-knocker/gfw_resist_tcp_proxy` (`go implementation`, commit `bbc9c6de`) directly into AnodE Panel's sing-box core in 100% pure Go; reuses sing-box's existing `sagernet/quic-go` (no duplicate QUIC stack), automatically manages `iptables` `NOTRACK` + kernel-RST suppression rules, routes SOCKS5 through sing-box while allowing `127.0.0.1` loopback forwarding for per-user accounting, and includes a panel form with a 1-click copyable client YAML generator.
+- **Paqet Raw-TCP KCP (`paqet`) inbound:** vendored `hanselime/paqet` (commit `b2afa364`, the engine behind Paqet Tunnel Manager) with a custom **100% pure-Go Linux `AF_PACKET` socket backend (zero `libpcap` CGo)** and a **kernel-level classic BPF filter (`SO_ATTACH_FILTER`)** that drops unrelated NIC packets inside the kernel before waking Go; auto-detects the default network interface, local IPv4, and gateway MAC from `/proc/net/route` & `/proc/net/arp`, auto-manages `iptables`, supports `forward_only` loopback accounting, and provides a 1-click Iran-relay / client YAML generator.
+- **Serverless & Panel Rescue subscriptions (`sub/fuiServerless.go`):**
+  - **Reach Blocked Panel Inbounds via Serverless (`?format=json&serverless=1[&mode=segment|record|disorder][&edge=188.114.99.0]`):** upgrades a client's sing-box JSON subscription so every TLS outbound dials with native sing-box TLS fragmentation (and optional clean CDN edge IP fronting on WS / XHTTP / HTTPUpgrade / gRPC while keeping original SNI & `Host`), plus appends a `Serverless · Direct Internet` fallback node.
+  - **Direct Serverless → Free Internet (`?format=serverless[&iran=direct|block|none][&mode=segment|record|disorder]`):** generates a standalone zero-VPS sing-box profile with clean Cloudflare DoH bootstrap (`188.114.99.0`), QUIC rejection, native TLS fragmentation, and Iran routing.
+  - **Client subscription page:** added a dedicated **Serverless & Rescue Mode** card with 1-tap **Open in AnodE**, Copy, and QR buttons for both Serverless Relay and Direct Serverless.
+- **Zero idle overhead:** `gfk` and `paqet` remain completely dormant (zero sockets, zero goroutines, zero `iptables` rules, zero RAM) unless an operator creates an inbound of that type.
 
 ### v1.7.2.0 (2026-12-29)
 

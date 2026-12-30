@@ -1,0 +1,197 @@
+--- a/core/register.go
++++ b/core/register.go
+@@ -8,6 +8,8 @@
+ 	suiHysteria2 "github.com/alireza0/s-ui/core/protocol/hysteria2"
+ 	fuiMieru "github.com/alireza0/s-ui/core/protocol/mieru"
+ 	fuiMTProto "github.com/alireza0/s-ui/core/protocol/mtproto"
++	fuiGFK "github.com/alireza0/s-ui/core/protocol/gfk"
++	fuiPaqet "github.com/alireza0/s-ui/core/protocol/paqet"
+ 	fuiTrustTunnel "github.com/alireza0/s-ui/core/protocol/trusttunnel"
+ 	suiMixed "github.com/alireza0/s-ui/core/protocol/mixed"
+ 	suiNaive "github.com/alireza0/s-ui/core/protocol/naive"
+@@ -95,6 +97,8 @@
+ 	fuiDnsTunnel.RegisterSoar(registry)
+ 	fuiMTProto.RegisterInbound(registry)
+ 	fuiTrustTunnel.RegisterInbound(registry)
++	fuiGFK.RegisterInbound(registry)
++	fuiPaqet.RegisterInbound(registry)
+ 
+ 	return registry
+ }
+--- a/core/register_test.go
++++ b/core/register_test.go
+@@ -28,7 +28,7 @@
+ 		// new in 1.14
+ 		C.TypeSnell, C.TypeCloudflared,
+ 		// F-UI
+-		"mieru", "sudoku", "cottendns", "soar", "mtproto", "trusttunnel",
++		"mieru", "sudoku", "cottendns", "soar", "mtproto", "trusttunnel", "gfk", "paqet",
+ 	)
+ }
+ 
+--- a/go.mod
++++ b/go.mod
+@@ -8,6 +8,10 @@
+ 	github.com/getlantern/soar v0.2.6
+ 	github.com/gobwas/ws v1.6.1
+ 	github.com/9seconds/mtg/v2 v2.3.0
++	github.com/gopacket/gopacket v1.8.1
++	github.com/puzpuzpuz/xsync/v4 v4.5.1
++	github.com/xtaci/kcp-go/v5 v5.7.12
++	github.com/xtaci/smux v1.5.57
+ 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
+ 	github.com/anytls/sing-anytls v0.0.13
+ 	github.com/gin-contrib/gzip v1.2.12
+--- a/frontend/src/layouts/modals/Inbound.vue
++++ b/frontend/src/layouts/modals/Inbound.vue
+@@ -154,6 +154,14 @@
+               />
+               <TrustTunnel
+                 v-if="inbound.type == inTypes.TrustTunnel"
++                :data="inbound"
++              />
++              <GFK
++                v-if="inbound.type == inTypes.GFK"
++                :data="inbound"
++              />
++              <Paqet
++                v-if="inbound.type == inTypes.Paqet"
+                 :data="inbound"
+               />
+               <Transport
+@@ -293,6 +301,8 @@
+ import DnsTunnel from '@/components/protocols/DnsTunnel.vue'
+ import MTProto from '@/components/protocols/MTProto.vue'
+ import TrustTunnel from '@/components/protocols/TrustTunnel.vue'
++import GFK from '@/components/protocols/GFK.vue'
++import Paqet from '@/components/protocols/Paqet.vue'
+ import Data from '@/store/modules/data'
+ export default {
+   components: {
+@@ -300,7 +310,7 @@
+     Listen, InTls, Hysteria2, Naive, Direct, Shadowsocks,
+     Users, Hysteria, ShadowTls, TProxy, Multiplex, Tuic, Tun,
+     AnyTls, Transport, AddrVue, OutJsonVue, Dial, Snell, Cloudflared,
+-    Mieru, Sudoku, DnsTunnel, MTProto, TrustTunnel,
++    Mieru, Sudoku, DnsTunnel, MTProto, TrustTunnel, GFK, Paqet,
+   },
+   props: {
+     visible: { type: Boolean, required: true },
+--- a/frontend/src/types/inbounds.ts
++++ b/frontend/src/types/inbounds.ts
+@@ -33,6 +33,8 @@
+   Soar: 'soar',
+   MTProto: 'mtproto',
+   TrustTunnel: 'trusttunnel',
++  GFK: 'gfk',
++  Paqet: 'paqet',
+ }
+ 
+ type InType = typeof InTypes[keyof typeof InTypes]
+@@ -273,6 +275,33 @@
+   // for clients only: links and subscriptions read them, the server does not
+   client_http3?: boolean
+   client_anti_dpi?: boolean
++}
++export interface GFK extends InboundBasics {
++  key: string
++  transport?: 'kcp' | 'quic'
++  server_port_span?: number
++  mtu?: number
++  seq_mode?: 'random' | 'fixed' | 'realistic'
++  tcp_flags?: string[]
++  interface?: string
++  vps_ip?: string
++  allow_socks5?: boolean
++  backend_ip?: string
++  allowed_ports?: number[]
++  manage_firewall?: boolean
++}
++export interface Paqet extends InboundBasics {
++  key: string
++  kcp_mode?: 'fast' | 'fast2' | 'fast3' | 'normal'
++  mtu?: number
++  conn?: number
++  local_flags?: string[]
++  remote_flags?: string[]
++  interface?: string
++  local_ip?: string
++  router_mac?: string
++  manage_firewall?: boolean
++  forward_only?: boolean
+ }
+ export type Redirect = InboundBasics
+ export interface TProxy extends InboundBasics {
+@@ -306,6 +335,8 @@
+   soar: Soar
+   mtproto: MTProto
+   trusttunnel: TrustTunnel
++  gfk: GFK
++  paqet: Paqet
+ }
+ 
+ // Create union type from InterfaceMap
+@@ -339,6 +370,8 @@
+   soar: <Soar>{ type: InTypes.Soar, domain: '', private_key: '', listen_port: 53, resolvers: 'auto', country: 'ir' },
+   mtproto: <MTProto>{ type: InTypes.MTProto, domain: '' },
+   trusttunnel: <TrustTunnel>{ type: InTypes.TrustTunnel, tls_id: 0 },
++  gfk: <GFK>{ type: InTypes.GFK, key: '', listen_port: 45000, server_port_span: 8, seq_mode: 'random', mtu: 1400, allow_socks5: true, manage_firewall: true },
++  paqet: <Paqet>{ type: InTypes.Paqet, key: '', listen_port: 9999, kcp_mode: 'fast', mtu: 1350, conn: 1, manage_firewall: true },
+ }
+ 
+ // Secrets sing-box requires on the inbound itself (as opposed to per-client
+@@ -348,6 +381,8 @@
+ function generateSecrets(inbound: { type: InType, psk?: string, version?: number, password?: string, key?: string, private_key?: string }) {
+   switch (inbound.type) {
+     case InTypes.Sudoku:
++    case InTypes.GFK:
++    case InTypes.Paqet:
+       if (!inbound.key) inbound.key = RandomUtil.randomSeq(32)
+       break
+     case InTypes.CottenDNS:
+--- a/sub/clashService.go
++++ b/sub/clashService.go
+@@ -193,7 +193,7 @@
+ 		// F-UI: Clash has no DNS-tunnel outbounds, and its Sudoku and mieru
+ 		// fields differ from sing-box's; those reach clients by link or JSON.
+ 		switch t {
+-		case "mieru", "sudoku", "masterdns", "soar", "cottendns", "mtproto", "trusttunnel":
++		case "mieru", "sudoku", "masterdns", "soar", "cottendns", "mtproto", "trusttunnel", "gfk", "paqet":
+ 			continue
+ 		}
+ 		// Clash has no hysteria realm, and without it there is no address to
+--- a/sub/subHandler.go
++++ b/sub/subHandler.go
+@@ -43,6 +43,18 @@
+ 		format = formatForUserAgent(c.Request.UserAgent())
+ 	}
+ 	switch {
++	case format == "serverless":
++		if client, cerr := s.SubService.getClientBySubId(subId); cerr == nil {
++			headers = s.SubService.getClientHeaders(client)
++			iranMode, _ := fuiIranVariant(c.GetQuery("iran"))
++			if cfg, serr := fuiServerlessDirectJSON(iranMode, c.Query("mode")); serr == nil {
++				result = &cfg
++			} else {
++				err = serr
++			}
++		} else {
++			err = cerr
++		}
+ 	case format == "json":
+ 		result, headers, err = s.JsonService.GetJson(subId, format)
+ 	case format == "clash":
+@@ -56,6 +68,13 @@
+ 	if err == nil {
+ 		// F-UI: the Iran rules a ?iran= link asks for
+ 		result, err = fuiApplyVariant(c, format, result)
++		if err == nil && format == "json" && result != nil && fuiWantsServerlessRelay(c.GetQuery("serverless")) {
++			var out string
++			out, err = fuiServerlessRelayJSON(*result, c.Query("mode"), c.Query("edge"))
++			if err == nil {
++				result = &out
++			}
++		}
+ 	}
+ 	if err != nil || result == nil {
+ 		logger.Error(err)

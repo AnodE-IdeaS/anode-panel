@@ -157,11 +157,15 @@ type fuiPageImport struct {
 }
 
 type fuiPageVariant struct {
-	Mode    string
-	Main    fuiPageLink
-	JSON    fuiPageLink
-	Clash   fuiPageLink
-	Imports []fuiPageImport
+	Mode             string
+	Main             fuiPageLink
+	JSON             fuiPageLink
+	Clash            fuiPageLink
+	ServerlessRelay  fuiPageLink
+	ServerlessDirect fuiPageLink
+	RelayImport      template.URL
+	DirectImport     template.URL
+	Imports          []fuiPageImport
 }
 
 type fuiPageConfig struct {
@@ -301,11 +305,19 @@ func (s *SubHandler) fuiPageData(c *gin.Context, client *model.Client) (*fuiPage
 		jsonURL := base + "?format=json&iran=" + mode
 		clashURL := base + "?format=clash&iran=" + mode
 		happURL := base + "?format=happ&iran=" + mode
+		relayURL := base + "?format=json&iran=" + mode + "&serverless=1"
+		directURL := base + "?format=serverless&iran=" + mode
+		relayName := url.QueryEscape(title + " · Serverless")
+		directName := url.QueryEscape("Serverless Direct")
 		v := fuiPageVariant{
-			Mode:  mode,
-			Main:  fuiPageLink{URL: main, QR: fuiQR(main), Kind: "main"},
-			JSON:  fuiPageLink{URL: jsonURL, QR: fuiQR(jsonURL), Kind: "json"},
-			Clash: fuiPageLink{URL: clashURL, QR: fuiQR(clashURL), Kind: "clash"},
+			Mode:             mode,
+			Main:             fuiPageLink{URL: main, QR: fuiQR(main), Kind: "main"},
+			JSON:             fuiPageLink{URL: jsonURL, QR: fuiQR(jsonURL), Kind: "json"},
+			Clash:            fuiPageLink{URL: clashURL, QR: fuiQR(clashURL), Kind: "clash"},
+			ServerlessRelay:  fuiPageLink{URL: relayURL, QR: fuiQR(relayURL), Kind: "serverless-relay"},
+			ServerlessDirect: fuiPageLink{URL: directURL, QR: fuiQR(directURL), Kind: "serverless-direct"},
+			RelayImport:      template.URL("hiddify://import/" + relayURL + "#" + relayName),
+			DirectImport:     template.URL("hiddify://import/" + directURL + "#" + directName),
 			Imports: []fuiPageImport{
 				{"AnodE / Hiddify", template.URL("hiddify://import/" + jsonURL + "#" + name)},
 				{"Happ", template.URL("happ://add/" + happURL)},

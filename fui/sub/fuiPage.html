@@ -210,6 +210,31 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
   {{template "link" .JSON}}
   {{template "link" .Clash}}
 </section>
+
+<section class="card">
+  <h2>{{t "serverless"}}</h2>
+  <p class="help">{{t "serverlessHelp"}}</p>
+  <div class="link">
+    <div class="row">
+      <span class="title">{{t "serverlessRelay"}}</span>
+      <a class="btn primary" href="{{.RelayImport}}">{{t "openAnode"}}</a>
+      <button type="button" data-copy="{{.ServerlessRelay.URL}}">{{t "copy"}}</button>
+    </div>
+    <div class="help" style="margin: 4px 0 0">{{t "serverlessRelayH"}}</div>
+    <div class="url">{{.ServerlessRelay.URL}}</div>
+    {{if .ServerlessRelay.QR}}<details><summary>{{t "qr"}}</summary><div class="qrbox">{{.ServerlessRelay.QR}}<div class="help" style="margin-top: 6px">{{t "qrHelp"}}</div></div></details>{{end}}
+  </div>
+  <div class="link">
+    <div class="row">
+      <span class="title">{{t "serverlessDirect"}}</span>
+      <a class="btn" href="{{.DirectImport}}">{{t "openAnode"}}</a>
+      <button type="button" data-copy="{{.ServerlessDirect.URL}}">{{t "copy"}}</button>
+    </div>
+    <div class="help" style="margin: 4px 0 0">{{t "serverlessDirectH"}}</div>
+    <div class="url">{{.ServerlessDirect.URL}}</div>
+    {{if .ServerlessDirect.QR}}<details><summary>{{t "qr"}}</summary><div class="qrbox">{{.ServerlessDirect.QR}}<div class="help" style="margin-top: 6px">{{t "qrHelp"}}</div></div></details>{{end}}
+  </div>
+</section>
 </div>
 {{end}}
 
