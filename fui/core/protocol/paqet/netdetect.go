@@ -1,7 +1,6 @@
 package paqet
 
 import (
-	"encoding/binary"
 	"encoding/hex"
 	"net"
 	"strings"
@@ -23,9 +22,9 @@ func parseDefaultRoute(content string) (ifaceName string, gatewayIP string) {
 		if err != nil || len(gwBytes) != 4 {
 			continue
 		}
-		// /proc/net/route stores IPv4 addresses in host byte order (little-endian on x86_64/arm64).
-		v := binary.LittleEndian.Uint32(gwBytes)
-		gw := net.IPv4(byte(v), byte(v>>8), byte(v>>16), byte(v>>24)).String()
+		// /proc/net/route prints IPv4 in host hex (little-endian on x86_64/arm64):
+		// e.g. 0101A8C0 -> gwBytes = [0x01, 0x01, 0xA8, 0xC0] -> 192.168.1.1.
+		gw := net.IPv4(gwBytes[3], gwBytes[2], gwBytes[1], gwBytes[0]).String()
 		return fields[0], gw
 	}
 	return "", ""
