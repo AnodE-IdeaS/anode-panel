@@ -287,7 +287,7 @@ func (h *Inbound) handleDirectTCPIP(
 		}
 		meta.Network = N.NetworkUDP
 		meta.Destination = uotReq.Destination
-		pktConn := uot.NewLazyConn(chConn, uotReq)
+		pktConn := uot.NewLazyConn(chConn, *uotReq)
 		h.router.RoutePacketConnectionEx(userCtx, pktConn, meta, nil)
 		return
 	}
