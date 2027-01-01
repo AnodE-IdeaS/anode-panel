@@ -99,3 +99,13 @@ func TestFuiServerlessRelayJSON(t *testing.T) {
 		t.Fatalf("expected Direct Serverless fallback outbound to be appended")
 	}
 }
+
+func TestFuiMasqueAetherLinks(t *testing.T) {
+	raw := fuiMasqueAetherLinks()
+	if !strings.Contains(raw, "aether://?protocol=masque&transport=h3") {
+		t.Fatalf("expected HTTP/3 MASQUE aether link, got:\n%s", raw)
+	}
+	if !strings.Contains(raw, "aether://?protocol=masque&transport=h2") {
+		t.Fatalf("expected HTTP/2 MASQUE aether link, got:\n%s", raw)
+	}
+}

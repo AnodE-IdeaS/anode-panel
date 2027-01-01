@@ -126,6 +126,40 @@
           hide-details
         />
       </v-col>
+      <v-col
+        cols="12"
+        sm="6"
+        md="4"
+      >
+        <v-text-field
+          v-model="clientAddr"
+          :label="$t('fui.paqet.clientAddr')"
+          placeholder="127.0.0.1:1080"
+          hide-details
+        />
+      </v-col>
+      <v-col
+        cols="6"
+        sm="3"
+        md="4"
+      >
+        <v-text-field
+          v-model="clientUser"
+          :label="$t('fui.paqet.clientUser')"
+          hide-details
+        />
+      </v-col>
+      <v-col
+        cols="6"
+        sm="3"
+        md="4"
+      >
+        <v-text-field
+          v-model="clientPass"
+          :label="$t('fui.paqet.clientPass')"
+          hide-details
+        />
+      </v-col>
     </v-row>
     <v-row>
       <v-col cols="12">
@@ -218,6 +252,33 @@ const iface = computed({
     const t = v.trim()
     if (t) data.value.interface = t
     else delete data.value.interface
+  },
+})
+
+const clientAddr = computed({
+  get: () => data.value.client_addr || '',
+  set: (v: string) => {
+    const t = v.trim()
+    if (t) data.value.client_addr = t
+    else delete data.value.client_addr
+  },
+})
+
+const clientUser = computed({
+  get: () => data.value.client_user || '',
+  set: (v: string) => {
+    const t = v.trim()
+    if (t) data.value.client_user = t
+    else delete data.value.client_user
+  },
+})
+
+const clientPass = computed({
+  get: () => data.value.client_pass || '',
+  set: (v: string) => {
+    const t = v.trim()
+    if (t) data.value.client_pass = t
+    else delete data.value.client_pass
   },
 })
 

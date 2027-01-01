@@ -234,6 +234,16 @@ footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top:
     <div class="url">{{.ServerlessDirect.URL}}</div>
     {{if .ServerlessDirect.QR}}<details><summary>{{t "qr"}}</summary><div class="qrbox">{{.ServerlessDirect.QR}}<div class="help" style="margin-top: 6px">{{t "qrHelp"}}</div></div></details>{{end}}
   </div>
+  <div class="link">
+    <div class="row">
+      <span class="title">{{t "masqueDirect"}}</span>
+      <a class="btn primary" href="{{.MasqueImport}}">{{t "openAnode"}}</a>
+      <button type="button" data-copy="{{.MasqueDirect.URL}}">{{t "copy"}}</button>
+    </div>
+    <div class="help" style="margin: 4px 0 0">{{t "masqueDirectH"}}</div>
+    <div class="url">{{.MasqueDirect.URL}}</div>
+    {{if .MasqueDirect.QR}}<details><summary>{{t "qr"}}</summary><div class="qrbox">{{.MasqueDirect.QR}}<div class="help" style="margin-top: 6px">{{t "qrHelp"}}</div></div></details>{{end}}
+  </div>
 </section>
 </div>
 {{end}}

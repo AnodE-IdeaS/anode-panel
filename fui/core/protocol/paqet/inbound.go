@@ -9,7 +9,6 @@ import (
 	"context"
 	"sync"
 
-	"github.com/alireza0/s-ui/core/protocol/gfk/upstream/firewall"
 	"github.com/alireza0/s-ui/core/protocol/paqet/upstream/conf"
 	"github.com/alireza0/s-ui/core/protocol/paqet/upstream/server"
 	"github.com/alireza0/s-ui/core/protocol/paqet/upstream/tnet"
@@ -39,6 +38,10 @@ type InboundOptions struct {
 	RouterMAC      string   `json:"router_mac,omitempty"`      // empty = auto-detect default gateway MAC
 	ManageFirewall *bool    `json:"manage_firewall,omitempty"` // default true
 	ForwardOnly    bool     `json:"forward_only,omitempty"`    // true = allow only 127.0.0.1 local inbound forwarding
+	// Client subscription entry (not used by server): Iran-relay or local Paqet SOCKS5 address (e.g. 127.0.0.1:1080)
+	ClientAddr string `json:"client_addr,omitempty"`
+	ClientUser string `json:"client_user,omitempty"`
+	ClientPass string `json:"client_pass,omitempty"`
 }
 
 func RegisterInbound(registry *inbound.Registry) {
@@ -152,7 +155,7 @@ func (h *Inbound) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 
 	var removeFW func() error
 	if h.manageFW {
-		removeFW, err = firewall.Install(firewall.Rules{PortStart: h.port, PortEnd: h.port})
+		removeFW, err = installFirewall(h.port)
 		if err != nil {
 			return E.Cause(err, "paqet: install iptables RST-suppression rules")
 		}

@@ -318,3 +318,15 @@ func fuiWantsServerlessRelay(val string, present bool) bool {
 		return true
 	}
 }
+
+// fuiMasqueAetherLinks returns ready-to-import native aether:// Cloudflare MASQUE
+// links (HTTP/3 Auto-Scan, HTTP/2 + TLS Fragment for UDP-blocked networks, and
+// MASQUE + WireGuard double-hop) supported directly by AnodE & Hiddify v6.4.0+.
+func fuiMasqueAetherLinks() string {
+	lines := []string{
+		"aether://?protocol=masque&transport=h3&ip=v4&scan=balanced#Cloudflare%20MASQUE%20(HTTP%2F3)",
+		"aether://?protocol=masque&transport=h2&ip=v4&scan=balanced&fragment=1#Cloudflare%20MASQUE%20(HTTP%2F2%20%2B%20Frag)",
+		"aether://?protocol=wg-over-masque&transport=h3&ip=v4&scan=balanced#Cloudflare%20MASQUE%20%2B%20WireGuard",
+	}
+	return strings.Join(lines, "\n")
+}

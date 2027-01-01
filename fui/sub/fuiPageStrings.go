@@ -85,6 +85,8 @@ var fuiStrings = map[string][2]string{
 	"serverlessRelayH": {"همه‌ی کانفیگ‌های شما با تکه‌تکه‌سازی TLS (و کانفیگ اضطراری مستقیم) تا از سد DPI به سرور برسند.", "All your inbounds wrapped with native TLS fragmentation (+ Direct Serverless fallback) to reach the server past DPI."},
 	"serverlessDirect": {"اینترنت آزاد بدون سرور (Serverless Direct)", "Direct Serverless → Free Internet"},
 	"serverlessDirectH":{"اتصال مستقیم به اینترنت آزاد بدون سرور (فقط با تکه‌تکه‌سازی TLS و DoH پاک).", "Direct access to the free internet without any VPS (native TLS fragmentation + clean DoH)."},
+	"masqueDirect":     {"کلودفلر MASQUE / Aether (HTTP/3 و HTTP/2)", "Cloudflare MASQUE / Aether (HTTP/3 & HTTP/2)"},
+	"masqueDirectH":    {"اتصال مستقیم بدون سرور روی شبکه‌ی کلودفلر MASQUE (سریع‌تر و پایدارتر از WARP، با اسکن خودکار در AnodE نسخه‌ی 6.4.0 به بالا).", "Zero-VPS Cloudflare MASQUE (HTTP/3, HTTP/2 + Fragment, and MASQUE+WG) with automatic endpoint scanning in AnodE v6.4.0+."},
 	"openAnode":        {"افزودن به AnodE", "Open in AnodE"},
 	"footer":       {"این صفحه فقط مال شماست؛ لینکش را به کسی ندهید.", "This page is yours alone; do not share its link."},
 }

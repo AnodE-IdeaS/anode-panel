@@ -335,5 +335,14 @@ func FuiFixOutbound(out map[string]interface{}) {
 		delete(out, "tls")
 	case "mieru":
 		delete(out, "server_port")
+	case "paqet":
+		out["type"] = "socks"
+		delete(out, "tls")
+	case "ssh":
+		if u, ok := out["username"]; ok {
+			out["user"] = u
+			delete(out, "username")
+		}
+		delete(out, "tls")
 	}
 }

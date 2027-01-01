@@ -1,6 +1,6 @@
 # Sources AnodE Panel is assembled from (scripts/assemble.sh)
 SUI_REPO=https://github.com/alireza0/s-ui.git
-SUI_COMMIT=1db53c34db1d69b2be90c8dc1bb8c98220aeeb3e
+SUI_COMMIT=d653cdfd1b32e537c2640e7ab4b90d67b535e99f
 FRONTEND_REPO=https://github.com/alireza0/s-ui-frontend.git
 FRONTEND_COMMIT=ad576c7daf8031e2e2c2336cb3f4d3b291e7bf12
 HSB_REPO=https://github.com/hiddify/hiddify-sing-box.git
@@ -10,12 +10,9 @@ TT_REPO=https://github.com/hiddify/sing-trusttunnel.git
 TT_COMMIT=5ee19ebbebe7172ca50a05bc6879bc67312e44fb
 COTTEN_REPO=https://github.com/WhiteDNS/CottenDNS.git
 COTTEN_COMMIT=ac8e86ed83a5006ab320468daaebe759d9574da6
-# GFW-Resist Raw-TCP (gfk): GFW-knocker's pure-Go raw-TCP tunnel (GPL-3.0)
-GFK_REPO=https://github.com/GFW-knocker/gfw_resist_tcp_proxy.git
-GFK_COMMIT=bbc9c6de1b35d5d424d7197eda39b9d3ee001157
-# Paqet: hanselime/paqet raw-TCP KCP tunnel (MIT), wired to pure-Go Linux AF_PACKET
+# Paqet: hanselime/paqet raw-TCP KCP tunnel (MIT), wired to pure-Go Linux AF_PACKET + kernel BPF
 PAQET_REPO=https://github.com/hanselime/paqet.git
-PAQET_COMMIT=b2afa364989ba455afe31d70e82e3298a1db13e1
+PAQET_COMMIT=364edbb08139199d21d68a965e665aa1494dcc4b
 # Inter, the panel's Latin typeface (SIL OFL 1.1), from the Fontsource package
 INTER_URL=https://registry.npmjs.org/@fontsource-variable/inter/-/inter-6.0.1.tgz
 INTER_SHA256=13e2047af09cf606f93f0e394e4d54cd561f37da107ed8e98844475ea1c59008

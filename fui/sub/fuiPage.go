@@ -163,8 +163,10 @@ type fuiPageVariant struct {
 	Clash            fuiPageLink
 	ServerlessRelay  fuiPageLink
 	ServerlessDirect fuiPageLink
+	MasqueDirect     fuiPageLink
 	RelayImport      template.URL
 	DirectImport     template.URL
+	MasqueImport     template.URL
 	Imports          []fuiPageImport
 }
 
@@ -307,8 +309,10 @@ func (s *SubHandler) fuiPageData(c *gin.Context, client *model.Client) (*fuiPage
 		happURL := base + "?format=happ&iran=" + mode
 		relayURL := base + "?format=json&iran=" + mode + "&serverless=1"
 		directURL := base + "?format=serverless&iran=" + mode
+		masqueURL := base + "?format=masque"
 		relayName := url.QueryEscape(title + " · Serverless")
 		directName := url.QueryEscape("Serverless Direct")
+		masqueName := url.QueryEscape("Cloudflare MASQUE")
 		v := fuiPageVariant{
 			Mode:             mode,
 			Main:             fuiPageLink{URL: main, QR: fuiQR(main), Kind: "main"},
@@ -316,8 +320,10 @@ func (s *SubHandler) fuiPageData(c *gin.Context, client *model.Client) (*fuiPage
 			Clash:            fuiPageLink{URL: clashURL, QR: fuiQR(clashURL), Kind: "clash"},
 			ServerlessRelay:  fuiPageLink{URL: relayURL, QR: fuiQR(relayURL), Kind: "serverless-relay"},
 			ServerlessDirect: fuiPageLink{URL: directURL, QR: fuiQR(directURL), Kind: "serverless-direct"},
+			MasqueDirect:     fuiPageLink{URL: masqueURL, QR: fuiQR(masqueURL), Kind: "masque-direct"},
 			RelayImport:      template.URL("hiddify://import/" + relayURL + "#" + relayName),
 			DirectImport:     template.URL("hiddify://import/" + directURL + "#" + directName),
+			MasqueImport:     template.URL("hiddify://import/" + masqueURL + "#" + masqueName),
 			Imports: []fuiPageImport{
 				{"AnodE / Hiddify", template.URL("hiddify://import/" + jsonURL + "#" + name)},
 				{"Happ", template.URL("happ://add/" + happURL)},
