@@ -41,13 +41,20 @@ func TestProxyOnlyRejectsSession(t *testing.T) {
 	}
 	srvCfg.AddHostKey(signer)
 
-	c1, c2 := net.Pipe()
-	defer c1.Close()
-	defer c2.Close()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen: %v", err)
+	}
+	defer ln.Close()
 
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
+		c2, err := ln.Accept()
+		if err != nil {
+			return
+		}
+		defer c2.Close()
 		sc, chans, reqs, err := gossh.NewServerConn(c2, srvCfg)
 		if err != nil {
 			return
@@ -67,7 +74,12 @@ func TestProxyOnlyRejectsSession(t *testing.T) {
 		HostKeyCallback: gossh.InsecureIgnoreHostKey(),
 		Timeout:         3 * time.Second,
 	}
-	cc, chs, rqs, err := gossh.NewClientConn(c1, "127.0.0.1:2222", cliCfg)
+	c1, err := net.DialTimeout("tcp", ln.Addr().String(), 3*time.Second)
+	if err != nil {
+		t.Fatalf("dial: %v", err)
+	}
+	defer c1.Close()
+	cc, chs, rqs, err := gossh.NewClientConn(c1, ln.Addr().String(), cliCfg)
 	if err != nil {
 		t.Fatalf("client handshake: %v", err)
 	}
